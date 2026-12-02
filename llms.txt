@@ -4,28 +4,41 @@
 
 ## Pages
 
+- [Ads Desk: decide what to change in your Meta ads · Apps by Adam](https://appsbyadam.app/ads-desk/): Review your Meta ad account and see which changes to make yourself.
 - [Your app plan in 60 seconds · Apps by Adam](https://appsbyadam.app/app-plan/): Answer 5 questions and get a free one-page plan for your first app: what it does, its 3 screens, a build prompt and today's task.
+- [Apps by Adam: show your apps from one profile link · Apps by Adam](https://appsbyadam.app/apps-by-adam/): A link-in-bio page with app cards, videos, and an email signup.
 - [Build notes · Apps by Adam](https://appsbyadam.app/blog/): Weekly build notes: one problem, the app that solves it, and what broke.
 - [Bopumi: turn an idea into a project board · Apps by Adam](https://appsbyadam.app/bopumi/): Turns an idea into a clear project board.
 - [Camp Connect: run a church youth camp · Apps by Adam](https://appsbyadam.app/camp-connect/): Helps churches run youth camp: sign-ups, schedules, messages and payments.
 - [Curatelume: organize your marketing photos · Apps by Adam](https://appsbyadam.app/curatelume/): A neat home for all your pictures and videos for marketing.
 - [Daymori: plan your whole day · Apps by Adam](https://appsbyadam.app/daymori/): An AI planner that builds your day for you.
 - [Demoforge: turn screenshots into demo videos · Apps by Adam](https://appsbyadam.app/demoforge/): Turns app screenshots into slick 3D demo videos.
+- [FlowState Funnels: build pages that guide visitors to the next step · Apps by Adam](https://appsbyadam.app/flowstate-funnels/): Build a download page, a quiz, or a page where people can book a call.
 - [Funnelume: build sales pages with video · Apps by Adam](https://appsbyadam.app/funnelume/): Builds sales pages with video built in.
 - [FurnitureFlow: flip furniture for profit · Apps by Adam](https://appsbyadam.app/furnitureflow/): Runs a furniture flipping business.
 - [Goldforge: find a good app idea · Apps by Adam](https://appsbyadam.app/goldforge/): Helps you find a good app idea and plan it from start to finish.
+- [Hands-Off Growth Quest: work through an app growth plan one step at a time · Apps by Adam](https://appsbyadam.app/hands-off-growth-quest/): Work through a six-level app growth plan with quick checks and a scorecard.
 - [HookToTake: remix videos that already work · Apps by Adam](https://appsbyadam.app/hooktotake/): Shows short videos that are doing well, then helps you make your own version.
+- [IdeaFlow: turn scattered ideas into a plan · Apps by Adam](https://appsbyadam.app/ideaflow/): Save ideas on a visual map and track which tasks are done.
+- [Imageloom: make and organize images for your projects · Apps by Adam](https://appsbyadam.app/imageloom/): Make and organize thumbnails, ad images, and covers in one gallery.
 - [Apps by Adam: an app for every problem](https://appsbyadam.app/): Adam builds an app for every problem, with AI, in public. See the apps you can use today and the ones being built.
+- [Kingdom Workbench: manage an app from idea to launch · Apps by Adam](https://appsbyadam.app/kingdom-workbench/): Track app ideas, find project links, and work through launch checks in one place.
+- [Kingdom Workbench Flywheel: plan what to build and do each week · Apps by Adam](https://appsbyadam.app/kingdom-workbench-flywheel/): Use a faith-based workspace to keep app ideas, builds, and weekly plans together.
 - [Launchloom: write and sell an ebook · Apps by Adam](https://appsbyadam.app/launchloom/): Helps you pick a topic, write an ebook, sell it on a simple page, and post about it.
 - [Leadmorrow: find local businesses to sell to · Apps by Adam](https://appsbyadam.app/leadmorrow/): Finds local businesses to sell to and writes the outreach.
+- [One Link: bring your content together in one bio link · Apps by Adam](https://appsbyadam.app/one-link/): Put videos, quizzes, courses, and product links on one page and see which posts bring visitors there.
 - [Peekster: plan your ads · Apps by Adam](https://appsbyadam.app/peekster/): Helps plan ads: what to say, who to show them to, and what happens next.
 - [Playlume: turn video viewers into leads · Apps by Adam](https://appsbyadam.app/playlume/): Hosts your videos and turns viewers into leads.
 - [Podcast Studio: run a podcast from plan to paycheck · Apps by Adam](https://appsbyadam.app/podcast-studio/): One place for podcasters to plan, make, grow and earn from their show. New name coming.
 - [Privacy policy · Apps by Adam](https://appsbyadam.app/privacy/): Privacy policy for every Apps by Adam app.
 - [Screen Designer: design app screens · Apps by Adam](https://appsbyadam.app/screen-designer/): AI that designs app screens for you. New name coming.
 - [Scripture Scholar: play Bible trivia · Apps by Adam](https://appsbyadam.app/scripture-scholar/): A Bible trivia game that never ends.
+- [Search HQ: see what people search for before they find you · Apps by Adam](https://appsbyadam.app/search-hq/): See which searches bring people to your sites and videos, then review suggested updates.
+- [Sendloom: write and design an email from a short prompt · Apps by Adam](https://appsbyadam.app/sendloom/): Turn a short prompt into an email draft, edit the layout, and export it as HTML or plain text.
 - [Setivra: answer new leads and book calls · Apps by Adam](https://appsbyadam.app/setivra/): An AI chat helper that talks to new leads, books calls and follows up.
 - [SneakerFlow: price sneakers before you resell · Apps by Adam](https://appsbyadam.app/sneakerflow/): Checks what an item sells for on eBay, Poshmark, Mercari and StockX.
+- [Swipeloom: make carousels from notes or transcripts · Apps by Adam](https://appsbyadam.app/swipeloom/): Turn notes or a transcript into a carousel with your own colors and fonts.
+- [SyncFlow: organize your marketing in one place · Apps by Adam](https://appsbyadam.app/syncflow/): Keep brand details, marketing tasks, and ad results together.
 - [Terms of use · Apps by Adam](https://appsbyadam.app/terms/): Terms of use for every Apps by Adam app.
 - [Text us · Apps by Adam](https://appsbyadam.app/text/): Text us for every Apps by Adam app.
 - [Traction Desk: get a marketing move every day · Apps by Adam](https://appsbyadam.app/traction-desk/): Writes marketing ideas for each app every day. You say yes or no. It never posts.

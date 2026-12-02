@@ -10,6 +10,20 @@
    Counts each step (visit, view, answer, email, phone, phone_skip, close1-3) to Keyword DMs /api/form-event: counts
    only, nothing about the person. Saves sign-ups to the Keyword DMs list; nothing is sent from here. */
 (function () {
+  // Keep the latest tagged visit within this first-party tab, including on pages without a form.
+  var params = new URLSearchParams(window.location.search);
+  var attribution = Object.fromEntries(Array.from(params).filter(function (pair) {
+    return /^(utm_[a-z0-9_]+|kd|ref)$/i.test(pair[0]) && pair[1].length <= 200 && pair[1];
+  }).map(function (pair) { return [pair[0].toLowerCase(), pair[1]]; }));
+  try {
+    var previous = JSON.parse(window.sessionStorage.getItem("aba_attribution") || "{}");
+    if (Object.keys(attribution).some(function (key) { return key !== "ref"; })) {
+      attribution = Object.assign(previous.ref ? { ref: previous.ref } : {}, attribution);
+    } else {
+      attribution = Object.assign({}, previous, attribution);
+    }
+    window.sessionStorage.setItem("aba_attribution", JSON.stringify(attribution));
+  } catch (e) {}
   var el = document.getElementById("signup-cfg"); if (!el) return;
   var c = JSON.parse(el.textContent), API = "https://keyword-dms-08203886.base44.app/api/";
   var KEY = "aba_form_" + c.list, who = "", d = document, variant = "base", store = null;
@@ -29,6 +43,21 @@
   function h(tag, attrs, kids) { var e = d.createElement(tag); for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (x) { e.appendChild(x); }); return e; }
   function post(data) {
     data.list = c.list; data.variant = variant;
+    if (!data.step) {
+      data.attribution = attribution;
+    }
+    if (c.list === "podcast-studio" && !data.step) {
+      var params = new URLSearchParams(attribution);
+      var creative = params.get("utm_content");
+      if (params.get("utm_source") === "instagram" && params.get("utm_medium") === "dm" &&
+          params.get("utm_campaign") === "marquee-clips-pilot" &&
+          ["marquee-clips-a", "marquee-clips-b", "marquee-clips-repeat"].includes(creative)) {
+        data.campaign = "marquee-clips-pilot";
+        data.creative = creative;
+      }
+    }
+    // Straight to Steward Leads too, so a lead lands even if Keyword DMs is down.
+    if (!data.step) try { fetch("https://apps-leads.ditor.workers.dev", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(function () {}); } catch (e) {}
     return fetch(API + "signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || "failed"); }); });
   }

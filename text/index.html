@@ -91,12 +91,14 @@ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:
 .app{text-decoration:none;color:inherit;position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:18px;background:var(--ink2);border:1px solid var(--line);overflow:hidden;min-width:0;
 transition:border-color .25s,transform .25s}
 .app::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(200,240,49,.10),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
-.app:hover{border-color:rgba(200,240,49,.35);transform:translateY(-3px)}.app:hover::before{opacity:1}
+a.app:hover{border-color:rgba(200,240,49,.35);transform:translateY(-3px)}a.app:hover::before{opacity:1}
 .app .h{display:flex;align-items:center;gap:14px}
 .app .ic{width:52px;height:52px;border-radius:14px;flex:none;background:var(--ink);border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden;font:800 20px var(--mono);color:var(--lime)}
 .app .ic img{width:100%;height:100%;object-fit:cover}
 .app h3{font:700 19px/1.2 var(--display);margin:0 0 4px;letter-spacing:-.01em}
 .app p{margin:0;color:var(--mute);font-size:15px}
+.own-wall{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.own-wall .app{gap:6px;padding:18px}
 .app .solve{font:500 12.5px var(--mono);color:var(--paper);opacity:.85}.app .solve::before{content:"> ";color:var(--lime)}
 .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:auto}
 .bar::after{content:"";display:block;width:35%;height:100%;background:linear-gradient(90deg,transparent,var(--lime),transparent);animation:scan 2.6s ease-in-out infinite}
@@ -156,7 +158,7 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documen
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
 document.querySelectorAll('.rv').forEach(function(el){io&&!calm?io.observe(el):el.classList.add('in')});
 // card spotlight follows the pointer
-document.querySelectorAll('.app').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+document.querySelectorAll('a.app').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});
 // hero tiles: a few light up lime, like the banner; the pointer lights the one under it
 var g=document.querySelector('.tiles');if(g){var n=Math.ceil(innerWidth/70)*Math.ceil(g.offsetHeight/70)+20,h='';for(var i=0;i<n;i++)h+='<i></i>';g.innerHTML=h;
  var t=g.children;function lit(){for(var k=0;k<t.length;k++)t[k].classList.remove('on');for(var k=0;k<Math.max(6,t.length/14);k++)t[Math.floor(Math.random()*t.length)].classList.add('on')}lit();
