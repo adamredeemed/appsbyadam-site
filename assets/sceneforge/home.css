@@ -211,3 +211,11 @@ SOFTWARE.
   }
 }
 @media (min-width: 760px) { .app-finder #finder-results { left: auto; right: 0; } }
+
+/* closing Club call: as strong as the top card (Adam, 2026-12-02) */
+.club-card { text-align: center; padding: clamp(28px, 6vw, 64px) clamp(18px, 4vw, 48px); border: 1px solid #c8f24a55; border-radius: 28px;
+  background: radial-gradient(ellipse at 50% 0%, #c8f24a26, transparent 60%), linear-gradient(160deg, var(--ink3), var(--ink2)); box-shadow: 0 0 80px #c8f24a14; }
+.club-card h2 { margin: 8px auto 12px; max-width: 18ch; }
+.club-card .sub { margin: 0 auto 22px; max-width: 52ch; }
+.club-card .btn { font-size: 17px; padding-inline: 28px; }
+.club-card .terms { margin: 14px auto 0; max-width: 60ch; color: var(--mute); font-size: 13px; }
