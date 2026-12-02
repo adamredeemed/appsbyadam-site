@@ -53,6 +53,9 @@ background:var(--lime);color:var(--ink);transition:transform .15s,box-shadow .2s
 .btn:active{transform:translateY(0) scale(.98)}
 .btn.ghost{background:rgba(11,12,15,.6);color:var(--paper);border:1px solid var(--line2)}
 .btn.ghost:hover{border-color:var(--paper);background:var(--ink3);box-shadow:none}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer .how{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding:28px;margin-bottom:36px;border:1px solid var(--line2);border-radius:16px;background:var(--ink3)}
+footer .how p{margin:0;max-width:52ch;color:var(--paper);font-size:17px}
 .stats{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:44px;font:500 13px var(--mono);color:var(--mute)}
 .stats b{display:block;font:700 34px/1.1 var(--display);color:var(--paper);font-variant-numeric:tabular-nums}
 .stats b em{font-style:normal;color:var(--lime)}
@@ -158,20 +161,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 .ap-end{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:32px;border-radius:22px;background:var(--a-bg);color:var(--a-ink);border:1px solid color-mix(in srgb,var(--a-accent) 35%,transparent)}
 .ap-end h2{margin:0;font-size:clamp(26px,3.4vw,36px)}.ap-end p{margin:6px 0 0;color:var(--a-mute)}
 .ap-end .btn{background:var(--a-accent);color:var(--a-on);font-family:var(--body);font-size:16px;border:0;cursor:pointer}
+.ap-hero .btn.ghost,.ap-end .btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;font-family:var(--body)}
 @media (max-width:760px){.ap-hero .wrap{grid-template-columns:1fr;gap:28px}.ap-pic{order:-1}}
-</style><link rel="stylesheet" href="/assets/signup.css"></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Apps by Adam home">aba<span class="cur" aria-hidden="true"></span></a><nav class="links" aria-label="Main"><a href="/#apps" aria-current="page">apps</a><a href="/blog/">blog</a><a href="mailto:support@appsbyadam.app" class="hide-s">contact</a><a class="go" href="https://www.skool.com/apps-by-adam-7858">build my first app</a></nav></div></header>
+</style><link rel="stylesheet" href="/assets/signup.css"><script src="/assets/signup.js" defer></script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Apps by Adam home">aba<span class="cur" aria-hidden="true"></span></a><nav class="links" aria-label="Main"><a href="/#apps" aria-current="page">apps</a><a href="/blog/">blog</a><a href="mailto:support@appsbyadam.app" class="hide-s">contact</a><a class="go" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=header">see how I made this</a></nav></div></header>
 <main><div style="--a-bg:#252436;--a-ink:#fff9f0;--a-accent:#ff6b4a;--a-on:#0B0C0F;--a-mute:#b3aeaf;--lime:#ff6b4a;--lime-soft:#ff6b4a1f;--lime-glow:#ff6b4a59"><section class="ap-hero"><div class="wrap"><div>
 <span class="kicker"><b></b>building · win your first month back</span><div class="ap-name"><img src="/assets/logos/hooktotake.png" alt="">HookToTake</div>
 <h1>An app to remix videos that already work.</h1>
 <p class="lede">Shows short videos that are doing well, then helps you make your own version.</p>
-<button class="btn" type="button" data-signup>Save my spot <span aria-hidden="true">→</span></button>
+<div class="ctas"><button class="btn" type="button" data-signup>Save my spot <span aria-hidden="true">→</span></button><a class="btn ghost" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=app_hero">Show me how you made this <span aria-hidden="true">→</span></a></div>
 <span class="note">Opens soon. When it does: you pay for month 1, do 3 quick steps in 14 days, and we credit it back.</span></div><div class="ap-pic logo"><img src="/assets/logos/hooktotake.png" alt="HookToTake logo"></div></div></section>
 <section class="block"><div class="wrap"><p class="label">sound familiar?</p><div class="pains"><q>I never know what to post.</q><q>I see a video blow up and have no idea why it worked.</q><q>I freeze on camera without a script.</q></div></div></section>
 
 <section class="block" style="padding-top:0"><div class="wrap"><div class="ap-end rv"><div><h2>Win your first month back</h2><p>Get in first when HookToTake opens. You pay for month 1, do 3 quick steps in 14 days, and we credit it back.</p></div>
-<button class="btn" type="button" data-signup>Save my spot <span aria-hidden="true">→</span></button></div></div></section></div></main>
-<footer><div class="wrap"><p class="big" aria-hidden="true">apps by adam<span class="cur"></span></p>
+<div class="ctas"><button class="btn" type="button" data-signup>Save my spot <span aria-hidden="true">→</span></button><a class="btn ghost" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=app_end">Show me how you made this <span aria-hidden="true">→</span></a></div></div></div></section></div></main>
+<footer><div class="wrap"><div class="how"><p>This app was built with AI, step by step, in the Apps by Adam community.</p><a class="btn" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=footer">Show me how you made this <span aria-hidden="true">→</span></a></div><p class="big" aria-hidden="true">apps by adam<span class="cur"></span></p>
 <div class="row"><span>© 2026 Apps by Adam · an app for every problem</span>
 <span><a href="/terms/">terms</a> · <a href="/privacy/">privacy</a> · <a href="mailto:support@appsbyadam.app">support@appsbyadam.app</a> · <a href="https://www.instagram.com/appsbyadam/">instagram @appsbyadam</a></span></div></div></footer>
 <script type="application/json" id="problems">[]</script><script>
@@ -192,5 +196,5 @@ if(ty&&!calm){var wi=0,ci=0,del=false;(function step(){var w=words[wi];ty.textCo
  if(!del&&ci<w.length){ci++;setTimeout(step,45)}else if(!del){del=true;setTimeout(step,1700)}else if(ci>0){ci--;setTimeout(step,18)}else{del=false;wi=(wi+1)%words.length;setTimeout(step,250)}})()}
 })();
 </script>
-<script type="application/json" id="signup-cfg">{"list": "hooktotake", "name": "HookToTake", "ask": "Who do you make videos for?", "answers": [["business", "My business"], ["channel", "My own channel"], ["clients", "Clients"], ["other", "Something else"]], "tag": null, "offer": "Win your first month back", "sub": "You pay for month 1, do HookToTake's 3 quick steps in 14 days, and we credit it back. Where should we tell you it's open?", "button": "Save my spot", "done": "You're on the list", "done_sub": "We'll email you the day HookToTake opens. No spam.", "image": "", "colors": {"bg": "#252436", "ink": "#fff9f0", "accent": "#ff6b4a", "on": "#0B0C0F", "mute": "#b3aeaf"}, "test": {"id": "t1", "variants": {"a": {}, "b": {"offer": "Month 1 on us", "button": "Save my spot"}}}}</script><script src="/assets/signup.js" defer></script>
+<script type="application/json" id="signup-cfg">{"list": "hooktotake", "name": "HookToTake", "ask": "Who do you make videos for?", "answers": [["business", "My business"], ["channel", "My own channel"], ["clients", "Clients"], ["other", "Something else"]], "tag": null, "offer": "Win your first month back", "sub": "You pay for month 1, do HookToTake's 3 quick steps in 14 days, and we credit it back. Where should we tell you it's open?", "button": "Save my spot", "done": "You're on the list", "done_sub": "We'll email you the day HookToTake opens. No spam.", "image": "", "colors": {"bg": "#252436", "ink": "#fff9f0", "accent": "#ff6b4a", "on": "#0B0C0F", "mute": "#b3aeaf"}, "test": {"id": "t1", "variants": {"a": {}, "b": {"offer": "Month 1 on us", "button": "Save my spot"}}}}</script>
 </body></html>
