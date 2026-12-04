@@ -1,0 +1,130 @@
+[
+  {
+    "id": "daily-bread",
+    "brand": "ministry",
+    "headline": "Your Daily Bread is on its way",
+    "item": "Daily Bread",
+    "picture": "images/daily-bread.jpg",
+    "senderName": "Adam Redeemed",
+    "senderAddress": "adam@mail.adamredeemed.com",
+    "subject": "Tap to get tomorrow's verse",
+    "channel": "email"
+  },
+  {
+    "id": "prayer-journal",
+    "brand": "ministry",
+    "headline": "Your 30-Day Prayer Journal is on its way",
+    "item": "30-Day Prayer Journal",
+    "picture": "images/prayer-journal.jpg",
+    "senderName": "Adam Redeemed",
+    "senderAddress": "",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "first-app-with-ai",
+    "brand": "apps",
+    "headline": "Your First App with AI guide is on its way",
+    "item": "First App with AI guide",
+    "picture": "images/apps-by-adam.png",
+    "senderName": "Apps by Adam",
+    "senderAddress": "adam@mail.appsbyadam.app",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "hooktotake",
+    "brand": "apps",
+    "headline": "You're on the HookToTake waitlist",
+    "item": "HookToTake early-access notice",
+    "picture": "images/apps-by-adam.png",
+    "senderName": "Apps by Adam",
+    "senderAddress": "adam@mail.appsbyadam.app",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "waitlist-ideaflow",
+    "brand": "apps",
+    "headline": "You're on the IdeaFlow waitlist",
+    "item": "IdeaFlow early-access notice",
+    "picture": "images/apps-by-adam.png",
+    "senderName": "Apps by Adam",
+    "senderAddress": "adam@mail.appsbyadam.app",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "waitlist-curatelume",
+    "brand": "apps",
+    "headline": "You're on the Curatelume waitlist",
+    "item": "Curatelume early-access notice",
+    "picture": "images/apps-by-adam.png",
+    "senderName": "Apps by Adam",
+    "senderAddress": "adam@mail.appsbyadam.app",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "waitlist-funnelume",
+    "brand": "apps",
+    "headline": "You're on the Funnelume waitlist",
+    "item": "Funnelume early-access notice",
+    "picture": "images/apps-by-adam.png",
+    "senderName": "Apps by Adam",
+    "senderAddress": "adam@mail.appsbyadam.app",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "keyword-dms",
+    "brand": "apps",
+    "headline": "Your free download is on its way",
+    "item": "Free download",
+    "picture": "images/apps-by-adam.png",
+    "senderName": "Adam from Apps by Adam",
+    "senderAddress": "adam@mail.appsbyadam.app",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "founding-supporter",
+    "checkout": true,
+    "brand": "ministry",
+    "headline": "Your receipt and access link are on the way",
+    "item": "Founding Supporter membership",
+    "senderName": "Adam Redeemed",
+    "senderAddress": "",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "support-the-show",
+    "checkout": true,
+    "brand": "ministry",
+    "headline": "Your receipt is on the way",
+    "item": "Support the show receipt",
+    "senderName": "",
+    "senderAddress": "",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "marquee-verify",
+    "brand": "apps",
+    "headline": "Your Marquee code is on its way",
+    "item": "Marquee sign-in code",
+    "sender_name": "Marquee",
+    "subject": "TODO",
+    "channel": "email"
+  },
+  {
+    "id": "kingdom-workbench-verify",
+    "brand": "apps",
+    "headline": "Your Kingdom Workbench code is on its way",
+    "item": "Kingdom Workbench sign-in code",
+    "sender_name": "Kingdom Workbench",
+    "subject": "TODO",
+    "channel": "email"
+  }
+]

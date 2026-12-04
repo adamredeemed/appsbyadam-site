@@ -1,3 +1,5 @@
+@import url("./inbox-guide.css");
+
 /* The shared sign-up form (signup.js). Colours come from each app: --sf-bg, --sf-ink, --sf-accent, --sf-on, --sf-mute. */
 .sf-shade{--sf-bg:#121419;--sf-ink:#F5F3EE;--sf-accent:#C8F031;--sf-on:#0B0C0F;--sf-mute:#9C9A93;
 position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(2,4,8,.72);padding:16px;animation:sf-in .2s ease-out}
@@ -44,3 +46,15 @@ color:var(--sf-ink);font-size:18px;margin:0 0 10px;box-sizing:border-box}
 .sf-box{position:relative}
 .sf-x{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--sf-mute);font-size:28px;line-height:1;cursor:pointer}
 .sf-x:hover{color:var(--sf-ink)}
+
+.sf-inbox {
+  --inbox-muted: var(--sf-ink);
+  --inbox-ink: var(--sf-ink);
+  --inbox-action: var(--sf-accent);
+  --inbox-action-ink: var(--sf-on);
+  --inbox-edge: color-mix(in srgb, var(--sf-ink) 35%, transparent);
+  --inbox-step: color-mix(in srgb, var(--sf-accent) 20%, var(--sf-bg));
+  --inbox-step-ink: var(--sf-ink);
+}
+.sf-inbox .inbox-title { font-size: clamp(1.65rem, 5vw, 2.2rem); }
+.sf-inbox .sf-go { margin-top: 14px; background: transparent; border: 1px solid var(--inbox-edge); color: var(--sf-ink); }

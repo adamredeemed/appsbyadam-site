@@ -1,0 +1,71 @@
+.inbox-guide { text-align: left; }
+.inbox-guide [hidden] { display: none !important; }
+.inbox-guide .inbox-title { margin: 0; font-size: 1.4rem; line-height: 1.1; letter-spacing: -.02em; }
+.inbox-guide ol { list-style: none; counter-reset: steps; margin: 16px 0 20px; padding: 0; display: grid; gap: 11px; }
+.inbox-guide li {
+  position: relative;
+  counter-increment: steps;
+  min-height: 28px;
+  padding: 2px 0 0 39px;
+  color: var(--inbox-muted, var(--muted));
+  overflow-wrap: anywhere;
+}
+.inbox-guide li::before {
+  content: counter(steps);
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--inbox-step, var(--step));
+  color: var(--inbox-step-ink, var(--step-ink));
+  font-weight: 800;
+  font-size: .8rem;
+}
+.inbox-guide strong { color: var(--inbox-ink, var(--ink)); }
+.inbox-guide nav, .inbox-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.inbox-guide a, .inbox-actions button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--inbox-ink, var(--ink));
+  font: inherit;
+  font-weight: 650;
+}
+.inbox-guide :is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.inbox-guide .inbox-primary, .inbox-guide .inbox-secondary { border-radius: 10px; text-decoration: none; }
+.inbox-guide .inbox-primary {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 49px;
+  padding: 8px 14px;
+  background: var(--inbox-action, var(--action));
+  color: var(--inbox-action-ink, var(--action-ink));
+}
+.inbox-primary::after { content: '→' / ''; margin-left: 10px; }
+.inbox-guide .inbox-primary:focus-visible { outline-color: var(--inbox-ink, var(--ink)); }
+.inbox-guide :is(.inbox-primary,.inbox-secondary):hover { box-shadow: inset 0 0 0 2px currentColor; }
+.inbox-guide .inbox-secondary {
+  flex: 1 1 auto;
+  padding: 3px 7px;
+  border: 1px solid var(--inbox-edge, var(--edge));
+  font-size: .75rem;
+  white-space: nowrap;
+}
+.inbox-actions {
+  justify-content: space-between;
+  margin-top: 12px;
+  border-top: 1px solid var(--inbox-edge, var(--edge));
+  gap: 0 12px;
+}
+.inbox-actions:not(:has(:not([hidden]))) { display: none; }
+.inbox-actions a, .inbox-actions button {
+  color: var(--inbox-muted, var(--muted));
+  font-size: .81rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inbox-actions button { background: transparent; border: 0; padding: 0; cursor: pointer; }

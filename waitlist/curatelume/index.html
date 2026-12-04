@@ -174,7 +174,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 .wl-form input:focus{outline:2px solid var(--a-accent);outline-offset:1px}
 .wl-form .btn{background:var(--a-accent);color:var(--a-on);border:0;cursor:pointer;font-family:var(--body);font-size:16px}
 .wl-form .fine{flex-basis:100%;margin:2px 0 0;font:500 13px var(--mono);color:var(--a-mute)}.wl-form .fine a{color:inherit}
-.wl-done{margin-top:22px;font-weight:600}
 @media(max-width:760px){.ap-hero .ap-pic{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style><div style="--a-bg:#f6f4ef;--a-ink:#17182b;--a-accent:#6651f0;--a-on:#FFFFFF;--a-mute:#656570"><section class="ap-hero"><div class="wrap"><div>
@@ -185,14 +184,49 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 <label class="sr" for="wl-email">Email</label><input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
 <label class="sr" for="wl-name">Name (optional)</label><input id="wl-name" name="name" type="text" autocomplete="given-name" placeholder="First name (optional)">
 <button class="btn" type="submit">Tell me when it opens <span aria-hidden="true">→</span></button>
-<p class="fine">No card, no charge. We'll email you when it opens. <a href="/privacy/">Privacy</a></p></form>
-<p class="wl-done" id="wl-done" hidden role="status">You're on the list. We'll email you when Curatelume opens.</p></div></div></section>
+<p class="fine">No card, no charge. We'll email you when it opens. <a href="/privacy/">Privacy</a></p><p class="fine" id="wl-error" role="alert"></p></form>
+</div></div></section>
 <section class="block"><div class="wrap"><p class="label">what it will do</p><h2 class="rv">3 things Curatelume will do for you</h2><div class="feats"><div class="feat rv"><span class="n">01</span><h3>Boards for every campaign</h3><p>Drop your pictures and videos into boards, so each launch or client has one home.</p></div><div class="feat rv"><span class="n">02</span><h3>Comments and share links</h3><p>Get feedback on the file itself, and send one link instead of ten attachments.</p></div><div class="feat rv"><span class="n">03</span><h3>Captions written for you</h3><p>AI drafts a caption for each picture. You edit and keep the ones you like.</p></div></div></div></section></div>
-<script>(()=>{const f=document.getElementById('wl'),k='wl:'+f.dataset.list,c=JSON.parse(localStorage.getItem(k)||'{"views":0,"signups":0}');
-c.views++;localStorage.setItem(k,JSON.stringify(c));
-f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;
-const em=f.querySelector('input[type=email]');fetch('https://apps-leads.ditor.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({list:f.dataset.list,email:em&&em.value,page:location.pathname,attribution:location.search.slice(1)}),keepalive:true}).catch(()=>{});
-c.signups++;localStorage.setItem(k,JSON.stringify(c));f.hidden=true;document.getElementById('wl-done').hidden=false});})();</script></main>
+<script>(() => {
+  const form = document.getElementById('wl');
+  const key = 'wl:' + form.dataset.list;
+  const counts = JSON.parse(localStorage.getItem(key) || '{"views":0,"signups":0}');
+  counts.views++;
+  localStorage.setItem(key, JSON.stringify(counts));
+
+  const button = form.querySelector('button[type=submit]');
+  const error = document.getElementById('wl-error');
+  window.addEventListener('pageshow', () => { button.disabled = false; });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled || !form.reportValidity()) return;
+    button.disabled = true;
+    error.textContent = '';
+    const attribution = new URLSearchParams(location.search);
+    for (const [name, value] of [...attribution]) {
+      if (!/^(utm_[a-z0-9_]+|kd|ref)$/i.test(name) || value.includes('@')) attribution.delete(name);
+    }
+    try {
+      const response = await fetch('https://apps-leads.ditor.workers.dev', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          list: form.dataset.list, email: form.elements.email.value,
+          page: location.pathname, attribution: attribution.toString()
+        }),
+        keepalive: true
+      });
+      if (!response.ok) throw new Error('Signup failed');
+    } catch {
+      error.textContent = 'Could not save your spot. Please try again.';
+      button.disabled = false;
+      return;
+    }
+    counts.signups++;
+    localStorage.setItem(key, JSON.stringify(counts));
+    location.assign('/check-inbox/?' + new URLSearchParams({ for: form.dataset.list, domain: (form.querySelector('[type=email]')?.value.split('@')[1] || '').trim().toLowerCase() }));
+  });
+})();</script></main>
 <footer><div class="wrap"><div class="how"><p>This app was built with AI, step by step, in the Apps by Adam community.</p><a class="btn" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=footer">Show me how you made this <span aria-hidden="true">→</span></a></div><p class="big" aria-hidden="true">apps by adam<span class="cur"></span></p>
 <div class="row"><span>© 2026 Apps by Adam · an app for every problem</span>
 <span><a href="/terms/">terms</a> · <a href="/privacy/">privacy</a> · <a href="mailto:support@appsbyadam.app">support@appsbyadam.app</a> · <a href="https://www.instagram.com/appsbyadam/">instagram @appsbyadam</a></span></div></div></footer>

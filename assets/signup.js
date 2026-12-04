@@ -4,10 +4,10 @@
    there; shown after 6 s, then not again for 7 days on that page after a close or a sign-up. [data-signup] opens it.
    Settings: <script type="application/json" id="signup-cfg"> on the page (built from site.json):
    {list, name, ask, answers:[[key,label]...], offer, sub, button, done, done_sub, image, colors, delay, type, close,
-    sms:{ask, sub, button, skip, consent}, test:{id, variants:{a:{...overrides}, b:{...}}}}
+    sms:{ask, sub, button, skip, consent, sms_number}, test:{id, variants:{a:{...overrides}, b:{...}}}}
    A/B test: each visitor gets one version for good (saved on the device); its keys override the settings above
    (offer, sub, button, ask, answers, type "classic" = no question, close "x", delay, image).
-   Counts each step (visit, view, answer, email, phone, phone_skip, close1-3) to Keyword DMs /api/form-event: counts
+   Counts each step (visit, view, answer, email, phone, phone_skip, close1-3, provider-click) to Keyword DMs /api/form-event: counts
    only, nothing about the person. Saves sign-ups to the Keyword DMs list; nothing is sent from here. */
 (function () {
   // Keep the latest tagged visit within this first-party tab, including on pages without a form.
@@ -75,7 +75,27 @@
   var s2 = h("div", { class: "sf-step" }, [h("p", { class: "sf-offer", id: classic ? "sf-t1" : null, text: c.offer }), h("p", { class: "sf-sub", text: c.sub }), form, no("No thanks, close")]);
   if (classic) s1.firstChild.removeAttribute("id"); else s2.firstChild.removeAttribute("id");
   var back = h("button", { class: "sf-go", type: "button", text: "Back to the page" }); back.onclick = close;
-  var s3 = h("div", { class: "sf-step" }, [h("p", { class: "sf-offer sf-small", text: c.done || "Check your inbox" }), h("p", { class: "sf-sub", text: c.done_sub || "" }), back]);
+  var guide = h("section");
+  var s3 = h("div", { class: "sf-step sf-inbox" }, [guide, back]);
+  var inboxModule;
+  function loadInbox() {
+    return import("./inbox.mjs").then(function (module) { inboxModule = module; });
+  }
+  function confirmSignup(channel) {
+    var info = c.inbox || {};
+    var title = inboxModule.mountGuide(guide, {
+      email: mail,
+      offer: {
+        channel: channel, senderName: info.sender_name, senderAddress: info.sender, subject: info.subject,
+        smsNumber: sms && sms.sms_number !== "TODO" ? sms.sms_number : undefined,
+        smsMessage: "We’ll text you when the app opens."
+      },
+      onProviderClick: function () { ping("provider-click"); },
+      onWrong: function () { show(2); email.focus(); email.select(); }
+    });
+    show(steps.length);
+    title.focus();
+  }
   var steps = [s1, s2, s3], phone = null;
   if (sms) {   // the text step (Max: email first, then "finish by adding your number"); box starts unticked
     phone = h("input", { type: "tel", placeholder: "(555) 555-0123", autocomplete: "tel", inputmode: "tel", "aria-label": "Your mobile number" });
@@ -83,14 +103,14 @@
     var pgo = h("button", { class: "sf-go", type: "submit", text: sms.button || "Text me" });
     var pform = h("form", { novalidate: "" }, [phone, h("label", { class: "sf-consent", for: "sf-ok" }, [tick, h("span", { text: sms.consent })]), perr, pgo]);
     var skip = h("button", { class: "sf-no", type: "button", text: sms.skip || "No thanks, email is fine" });
-    skip.onclick = function () { ping("phone_skip"); show(4); back.focus(); };
+    skip.onclick = function () { ping("phone_skip"); confirmSignup("email"); };
     pform.onsubmit = function (e) {
       e.preventDefault();
       if (phone.value.replace(/\D/g, "").length < 10) { perr.textContent = "Please enter a US mobile number."; return; }
       if (!tick.checked) { perr.textContent = "Tick the box to get texts."; return; }
       perr.textContent = ""; pgo.disabled = true;
       post({ email: mail, phone: phone.value, consent: true, step: "phone", answer: who || "other" })
-        .then(function () { ping("phone"); show(4); back.focus(); }, fail(perr)).then(function () { pgo.disabled = false; });
+        .then(function () { ping("phone"); confirmSignup("sms"); }, fail(perr)).then(function () { pgo.disabled = false; });
     };
     steps.splice(2, 0, h("div", { class: "sf-step" }, [h("p", { class: "sf-offer sf-small", text: sms.ask || "Want it by text too?" }), h("p", { class: "sf-sub", text: sms.sub || "" }), pform, skip]));
   }
@@ -100,7 +120,19 @@
   if (c.close === "x") { var x = h("button", { class: "sf-x", type: "button", "aria-label": "Close", text: "×" }); x.onclick = close; kids.push(x); }
   var box = h("div", { class: "sf-box" + (c.image ? "" : " sf-nopic") }, kids);
   shade.appendChild(box); d.body.appendChild(shade);
-  function show(n) { cur = n; steps.forEach(function (s, i) { s.hidden = i !== n - 1; }); var off = classic ? 2 : 1; [].forEach.call(dots.children, function (dt, i) { dt.className = i + off <= n ? "on" : ""; }); }
+  function show(n) {
+    cur = n;
+    steps.forEach(function (step, i) { step.hidden = i !== n - 1; });
+    if (n === steps.length) {
+      shade.removeAttribute("aria-labelledby");
+      shade.setAttribute("aria-label", guide.getAttribute("aria-label"));
+    } else {
+      shade.removeAttribute("aria-label");
+      shade.setAttribute("aria-labelledby", "sf-t1");
+    }
+    var off = classic ? 2 : 1;
+    [].forEach.call(dots.children, function (dot, i) { dot.className = i + off <= n ? "on" : ""; });
+  }
   function seen() { try { store && store.setItem(KEY, Date.now()); } catch (e) {} }
   function open() { if (!shade.hidden) return; last = d.activeElement; if (!viewed) { viewed = true; ping("view"); } show(who || classic ? 2 : 1); shade.hidden = false; d.documentElement.classList.add("sf-open"); (cur === 2 ? email : picks[0] || email).focus(); }
   var last = null, done = steps.length;
@@ -111,8 +143,13 @@
     e.preventDefault(); var v = email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = "That email doesn't look right."; return; }
     err.textContent = ""; go.disabled = true; go.classList.add("busy");
-    post({ email: v, answer: who || "other", website: trap.value })
-      .then(function () { mail = v; seen(); ping("email"); show(3); (phone || back).focus(); }, fail(err))
+    (inboxModule ? Promise.resolve() : loadInbox())
+      .then(function () { return post({ email: v, answer: who || "other", website: trap.value }); })
+      .then(function () {
+        mail = v; seen(); ping("email");
+        if (phone) { show(3); phone.focus(); }
+        else confirmSignup("email");
+      }, fail(err))
       .then(function () { go.disabled = false; go.classList.remove("busy"); });
   };
   d.querySelectorAll("[data-signup]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); open(); }); });

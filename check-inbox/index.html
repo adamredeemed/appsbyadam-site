@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-brand="ministry">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check your inbox</title>
+  <script>
+    const inboxQuery = new URL(location.href);
+    const emailDomain = /@([^@\s]+)$/.exec(inboxQuery.searchParams.get('email')?.trim() || '')?.[1] || inboxQuery.searchParams.get('domain') || '';
+    if (inboxQuery.searchParams.has('email')) {
+      inboxQuery.searchParams.delete('email');
+      history.replaceState(history.state, '', inboxQuery);
+    }
+  </script>
+  <link rel="stylesheet" href="./inbox.css">
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <p class="brand" id="brand">Adam Redeemed</p>
+      <div class="art">
+        <img id="picture" alt="" hidden>
+        <span id="envelope" aria-hidden="true">✉</span>
+      </div>
+      <h1 id="headline">It's on its way</h1>
+    </section>
+    <section class="guide"><span hidden data-resend-url=""></span></section>
+  </main>
+</body>
+</html>
