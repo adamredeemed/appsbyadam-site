@@ -133,11 +133,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 /* reveal: visible by default, animates only once JS marks the page */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out}.js .rv.in{opacity:1;transform:none}
 @media (max-width:760px){
- nav.links a:not(.go){padding:8px 8px}nav.links .hide-s{display:none}
+ nav.links a:not(.go){padding:8px 8px}
  .feature .in{grid-template-columns:1fr;gap:18px}.feature .ic{width:68px;height:68px}
  .tiles{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));grid-auto-rows:48px;gap:8px;mask-image:radial-gradient(ellipse 110% 32% at 80% 12%,#000 10%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 110% 32% at 80% 12%,#000 10%,transparent 80%)}
  .stats{gap:10px 26px}.stats b{font-size:28px}
 }
+@media (max-width:420px){header.top .wrap{gap:8px;padding-inline:14px}nav.links{gap:2px;font-size:11px}nav.links a,nav.links a:not(.go){padding-inline:7px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 /* app pages: each app in its own colours (--a-bg, --a-ink, --a-accent, --a-on, --a-mute) inside the Apps by Adam frame */
@@ -167,7 +168,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 .ap-hero .btn.ghost,.ap-end .btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;font-family:var(--body)}
 @media (max-width:760px){.ap-hero .wrap{grid-template-columns:1fr;gap:28px}.ap-pic{order:-1}}
 </style><link rel="stylesheet" href="/assets/signup.css"><script src="/assets/signup.js" defer></script></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Apps by Adam home">aba<span class="cur" aria-hidden="true"></span></a><nav class="links" aria-label="Main"><a href="/#apps" aria-current="page">apps</a><a href="/blog/">blog</a><a href="mailto:support@appsbyadam.app" class="hide-s">contact</a><a class="go" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=header">see how I made this</a></nav></div></header>
+
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Apps by Adam home">aba<span class="cur" aria-hidden="true"></span></a><nav class="links" aria-label="Main"><a href="/#apps" aria-current="page">apps</a><a href="/blog/">blog</a><a href="/contact/">contact</a><a class="go" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=header">see how I made this</a></nav></div></header>
 <main><div style="--a-bg:#0B0C0F;--a-ink:#F5F3EE;--a-accent:#C8F031;--a-on:#0B0C0F;--a-mute:#a3a2a0;--lime:#C8F031;--lime-soft:#C8F0311f;--lime-glow:#C8F03159"><section class="ap-hero"><div class="wrap"><div>
 <span class="kicker"><b></b>building · win your first month back</span><div class="ap-name">Peekster</div>
 <h1>An app to plan your ads.</h1>
@@ -180,7 +182,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 <div class="ctas"><button class="btn" type="button" data-signup>Save my spot <span aria-hidden="true">→</span></button><a class="btn ghost" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=app_end">Show me how you made this <span aria-hidden="true">→</span></a></div></div></div></section></div></main>
 <footer><div class="wrap"><div class="how"><p>This app was built with AI, step by step, in the Apps by Adam community.</p><a class="btn" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=footer">Show me how you made this <span aria-hidden="true">→</span></a></div><p class="big" aria-hidden="true">apps by adam<span class="cur"></span></p>
 <div class="row"><span>© 2026 Apps by Adam · an app for every problem</span>
-<span><a href="/terms/">terms</a> · <a href="/privacy/">privacy</a> · <a href="mailto:support@appsbyadam.app">support@appsbyadam.app</a> · <a href="https://www.instagram.com/appsbyadam/">instagram @appsbyadam</a></span></div></div></footer>
+<span><a href="/terms/">terms</a> · <a href="/privacy/">privacy</a> · <a href="/contact/">contact</a> · <a href="https://www.instagram.com/appsbyadam/">instagram @appsbyadam</a></span></div></div></footer>
 <script type="application/json" id="problems">[]</script><script>
 (function(){
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.add('js');

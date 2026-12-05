@@ -10,6 +10,8 @@
 - [Build notes · Apps by Adam](https://appsbyadam.app/blog/): Weekly build notes: one problem, the app that solves it, and what broke.
 - [Bopumi: turn an idea into a project board · Apps by Adam](https://appsbyadam.app/bopumi/): Turns an idea into a clear project board.
 - [Camp Connect: run a church youth camp · Apps by Adam](https://appsbyadam.app/camp-connect/): Helps churches run youth camp: sign-ups, schedules, messages and payments.
+- [Check your inbox](https://appsbyadam.app/check-inbox/)
+- [Contact · Apps by Adam](https://appsbyadam.app/contact/): Get help with an app, ask a question, or find billing and cancellation instructions.
 - [Curatelume: organize your marketing photos · Apps by Adam](https://appsbyadam.app/curatelume/): A neat home for all your pictures and videos for marketing.
 - [Daymori: plan your whole day · Apps by Adam](https://appsbyadam.app/daymori/): An AI planner that builds your day for you.
 - [Demoforge: turn screenshots into demo videos · Apps by Adam](https://appsbyadam.app/demoforge/): Turns app screenshots into slick 3D demo videos.

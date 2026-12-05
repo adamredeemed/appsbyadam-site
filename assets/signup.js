@@ -25,7 +25,7 @@
     window.sessionStorage.setItem("aba_attribution", JSON.stringify(attribution));
   } catch (e) {}
   var el = document.getElementById("signup-cfg"); if (!el) return;
-  var c = JSON.parse(el.textContent), API = "https://keyword-dms-08203886.base44.app/api/";
+  var c = JSON.parse(el.textContent), transport = import("./form-api.mjs");
   var KEY = "aba_form_" + c.list, who = "", d = document, variant = "base", store = null;
   try { store = window.localStorage; } catch (e) {}
   if (c.test && c.test.variants) {   // sticky version for this visitor
@@ -36,9 +36,7 @@
     variant = c.test.id + "-" + pick;
   }
   function ping(ev) {
-    var body = JSON.stringify({ list: c.list, event: ev, variant: variant });
-    try { if (navigator.sendBeacon && navigator.sendBeacon(API + "form-event", new Blob([body], { type: "text/plain" }))) return; } catch (e) {}
-    try { fetch(API + "form-event", { method: "POST", body: body, keepalive: true, mode: "no-cors" }); } catch (e) {}
+    transport.then(function (api) { api.countFormStep(c.list, ev, variant); }).catch(function () {});
   }
   function h(tag, attrs, kids) { var e = d.createElement(tag); for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (x) { e.appendChild(x); }); return e; }
   function post(data) {
@@ -58,8 +56,7 @@
     }
     // Straight to Steward Leads too, so a lead lands even if Keyword DMs is down.
     if (!data.step) try { fetch("https://apps-leads.ditor.workers.dev", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(function () {}); } catch (e) {}
-    return fetch(API + "signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || "failed"); }); });
+    return transport.then(function (api) { return api.saveForm(data); });
   }
   function fail(box) { return function (x) { box.textContent = x && x.message && x.message !== "failed" && x.message.length < 80 ? x.message : "Something went wrong. Please try again."; }; }
   var col = c.colors || {}, shade = h("div", { class: "sf-shade", role: "dialog", "aria-modal": "true", "aria-labelledby": "sf-t1", hidden: "" });
