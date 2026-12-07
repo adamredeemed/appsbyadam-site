@@ -1,0 +1,11 @@
+MY BUSYWORK CHECKLIST (Apps by Adam)
+
+Job                       Minutes a week    Prompt tried?   Time after
+1. ______________________  ______           [ ]             ______
+2. ______________________  ______           [ ]             ______
+3. ______________________  ______           [ ]             ______
+4. ______________________  ______           [ ]             ______
+5. ______________________  ______           [ ]             ______
+
+Total minutes / 60 = ______ hours a week
+Keep a prompt if "time after" is less than "minutes a week".

@@ -1,0 +1,13 @@
+{
+ "list": "busywork",
+ "name": "Busywork list",
+ "tag": "lead-busywork",
+ "ask": "Which job eats most of your week?",
+ "answers": [["leads", "Answering leads"], ["day", "Planning my day"], ["posts", "Making posts"], ["email", "Writing emails"], ["find", "Finding customers"]],
+ "offer": "Email me my busywork plan",
+ "sub": "The checklist, plus 5 short emails over 2 weeks: one job a time, done faster. Unsubscribe anytime.",
+ "button": "Send it to me",
+ "done": "Check your inbox",
+ "done_sub": "Your checklist is on its way. No spam.",
+ "delay": 0
+}

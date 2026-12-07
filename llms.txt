@@ -7,6 +7,7 @@
 - [Ads Desk: decide what to change in your Meta ads · Apps by Adam](https://appsbyadam.app/ads-desk/): Review your Meta ad account and see which changes to make yourself.
 - [Your app plan in 60 seconds · Apps by Adam](https://appsbyadam.app/app-plan/): Answer 5 questions and get a free one-page plan for your first app: what it does, its 3 screens, a build prompt and today's task.
 - [Apps by Adam: show your apps from one profile link · Apps by Adam](https://appsbyadam.app/apps-by-adam/): A link-in-bio page with app cards, videos, and an email signup.
+- [5 busywork jobs you can stop doing by hand · Apps by Adam](https://appsbyadam.app/blog/busywork-apps/): Find the weekly tasks eating your hours, add up the time, and get a free copy-ready AI prompt for each one.
 - [Build notes · Apps by Adam](https://appsbyadam.app/blog/): Weekly build notes: one problem, the app that solves it, and what broke.
 - [Bopumi: turn an idea into a project board · Apps by Adam](https://appsbyadam.app/bopumi/): Turns an idea into a clear project board.
 - [Camp Connect: run a church youth camp · Apps by Adam](https://appsbyadam.app/camp-connect/): Helps churches run youth camp: sign-ups, schedules, messages and payments.

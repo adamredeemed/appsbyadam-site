@@ -1,0 +1,15 @@
+.bw-jump{font-size:.95rem;margin:0 0 20px}
+.bw{border:1px solid var(--line,#ddd);border-radius:18px;padding:20px;margin:0 0 32px}
+.bw h2{margin-top:0}
+.bw-job{border-top:1px solid var(--line,#e5e5e5);padding:16px 0}
+.bw-job.off>p,.bw-job.off>pre,.bw-job.off>.bw-copy{opacity:.45}
+.bw-min{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:.95rem}
+.bw-min input{width:6em;padding:6px 8px;border-radius:8px;border:1px solid var(--line,#ccc);font:inherit}
+.bw-prompt{white-space:pre-wrap;background:rgba(127,127,127,.1);border-radius:12px;padding:12px;font-size:.92rem;margin:8px 0}
+.bw button,.bw-actions a{font:inherit;padding:10px 14px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none}
+.bw-total{font-size:1.5rem;font-weight:800;margin:16px 0}
+.bw-actions{display:flex;flex-wrap:wrap;gap:10px}
+.bw-product{border-radius:18px;padding:24px;margin:40px 0;background:rgba(127,127,127,.08)}
+.bw-win{font-weight:700;margin:0 0 8px}
+.bw-note{font-size:.9rem;opacity:.8}
+.bw button:focus-visible,.bw-actions a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
