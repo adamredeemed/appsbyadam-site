@@ -1,0 +1,9 @@
+{
+  "list": "podcast-studio",
+  "offer": "Get a Podcast Studio opening update",
+  "sub": "Leave your email and we'll tell you when Podcast Studio opens.",
+  "button": "Email me when Podcast Studio opens",
+  "type": "classic",
+  "delay": 0,
+  "colors": {"bg": "#f8f8fc", "ink": "#0c1022", "accent": "#6947ff", "on": "#ffffff", "mute": "#53516b"}
+}
