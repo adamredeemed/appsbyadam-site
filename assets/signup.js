@@ -42,7 +42,11 @@
   function post(data) {
     data.list = c.list; data.variant = variant;
     if (!data.step) {
-      data.attribution = attribution;
+      data.attribution = c.landing ? Object.assign({
+        utm_source: "unknown",
+        utm_campaign: c.landing_campaign,
+        utm_content: c.landing
+      }, attribution, {utm_landing: c.landing}) : attribution;
     }
     if (c.list === "podcast-studio" && !data.step) {
       var params = new URLSearchParams(attribution);

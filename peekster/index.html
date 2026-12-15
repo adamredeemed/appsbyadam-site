@@ -99,7 +99,7 @@ a.app:hover{border-color:rgba(200,240,49,.35);transform:translateY(-3px)}a.app:h
 .app p{margin:0;color:var(--mute);font-size:15px}
 .own-wall{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .own-wall .app{gap:6px;padding:18px}
-.app .solve{font:500 12.5px var(--mono);color:var(--paper);opacity:.85}.app .solve::before{content:"> ";color:var(--lime)}
+.app .solve{font:500 12.5px var(--mono);color:var(--paper);opacity:.85}.app .solve::before{content:"> ";color:var(--lime)}.terms-line{display:block;margin-top:8px;font-size:12px;line-height:1.45;opacity:.75}.terms-line a{text-decoration:underline}.app .first{display:inline-block;margin-top:10px;font:600 13px var(--mono);color:var(--lime)}.app:hover .first{text-decoration:underline}
 .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:auto}
 .bar::after{content:"";display:block;width:35%;height:100%;background:linear-gradient(90deg,transparent,var(--lime),transparent);animation:scan 2.6s ease-in-out infinite}
 @keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
@@ -170,13 +170,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 </style><link rel="stylesheet" href="/assets/signup.css"><script src="/assets/signup.js" defer></script></head><body>
 
 <header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Apps by Adam home">aba<span class="cur" aria-hidden="true"></span></a><nav class="links" aria-label="Main"><a href="/#apps" aria-current="page">apps</a><a href="/blog/">blog</a><a href="/contact/">contact</a><a class="go" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=header">see how I made this</a></nav></div></header>
-<main><div style="--a-bg:#0B0C0F;--a-ink:#F5F3EE;--a-accent:#C8F031;--a-on:#0B0C0F;--a-mute:#a3a2a0;--lime:#C8F031;--lime-soft:#C8F0311f;--lime-glow:#C8F03159"><section class="ap-hero"><div class="wrap"><div>
+<main><div style="--a-bg:#16221e;--a-ink:#f6f6ee;--a-accent:#d5f56b;--a-on:#0B0C0F;--a-mute:#a8aca5;--lime:#d5f56b;--lime-soft:#d5f56b1f;--lime-glow:#d5f56b59"><section class="ap-hero"><div class="wrap"><div>
 <span class="kicker"><b></b>building · win your first month back</span><div class="ap-name">Peekster</div>
 <h1>An app to plan your ads.</h1>
 <p class="lede">Helps plan ads: what to say, who to show them to, and what happens next.</p>
 <div class="ctas"><button class="btn" type="button" data-signup>Save my spot <span aria-hidden="true">→</span></button><a class="btn ghost" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=app_hero">Show me how you made this <span aria-hidden="true">→</span></a></div>
-<span class="note">Opens soon. When it does: you pay for month 1, do 3 quick steps in 14 days, and we credit it back.</span></div></div></section>
-
+<span class="note">Opens soon. When it does: you pay for month 1, do 3 quick steps in 14 days, and we credit it back.</span>
+</div></div></section>
+<section class="block"><div class="wrap"><p class="label">sound familiar?</p><div class="pains"><q>I boost posts and nothing happens.</q><q>I don&#x27;t know who to show my ad to.</q></div></div></section>
 
 <section class="block" style="padding-top:0"><div class="wrap"><div class="ap-end rv"><div><h2>Win your first month back</h2><p>Get in first when Peekster opens. You pay for month 1, do 3 quick steps in 14 days, and we credit it back.</p></div>
 <div class="ctas"><button class="btn" type="button" data-signup>Save my spot <span aria-hidden="true">→</span></button><a class="btn ghost" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=app_end">Show me how you made this <span aria-hidden="true">→</span></a></div></div></div></section></div></main>
@@ -201,5 +202,5 @@ if(ty&&!calm){var wi=0,ci=0,del=false;(function step(){var w=words[wi];ty.textCo
  if(!del&&ci<w.length){ci++;setTimeout(step,45)}else if(!del){del=true;setTimeout(step,1700)}else if(ci>0){ci--;setTimeout(step,18)}else{del=false;wi=(wi+1)%words.length;setTimeout(step,250)}})()}
 })();
 </script>
-<script type="application/json" id="signup-cfg">{"list": "peekster", "name": "Peekster", "ask": "Where do you run ads?", "answers": [["meta", "Facebook and Instagram"], ["google", "Google"], ["none", "Not yet"], ["other", "Something else"]], "tag": null, "offer": "Win your first month back", "sub": "You pay for month 1, do Peekster's 3 quick steps in 14 days, and we credit it back. Where should we tell you it's open?", "button": "Save my spot", "done": "You're on the list", "done_sub": "We'll email you the day Peekster opens. No spam.", "image": "", "colors": {"bg": "#0B0C0F", "ink": "#F5F3EE", "accent": "#C8F031", "on": "#0B0C0F", "mute": "#a3a2a0"}, "test": {"id": "t1", "variants": {"a": {}, "b": {"offer": "Month 1 on us", "button": "Save my spot"}}}, "inbox": {"sender": "adam@mail.appsbyadam.app", "sender_name": "Apps by Adam", "subject": "TODO"}}</script>
+<script type="application/json" id="signup-cfg">{"list": "peekster", "name": "Peekster", "ask": "Where do you run ads?", "answers": [["meta", "Facebook and Instagram"], ["google", "Google"], ["none", "Not yet"], ["other", "Something else"]], "tag": null, "offer": "Win your first month back", "sub": "You pay for month 1, do Peekster's 3 quick steps in 14 days, and we credit it back. Where should we tell you it's open?", "button": "Save my spot", "done": "You're on the list", "done_sub": "We'll email you the day Peekster opens. No spam.", "image": "", "colors": {"bg": "#16221e", "ink": "#f6f6ee", "accent": "#d5f56b", "on": "#0B0C0F", "mute": "#a8aca5"}, "test": {"id": "t1", "variants": {"a": {}, "b": {"offer": "Month 1 on us", "button": "Save my spot"}}}, "inbox": {"sender": "adam@mail.appsbyadam.app", "sender_name": "Apps by Adam", "subject": "TODO"}}</script>
 </body></html>
