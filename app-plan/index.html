@@ -16,10 +16,10 @@ a{color:inherit}img{max-width:100%}::selection{background:var(--lime);color:var(
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .mono{font-family:var(--mono)}
-.cur{display:inline-block;width:.55em;height:.95em;background:var(--lime);vertical-align:-.1em;margin-left:.06em;border-radius:2px;box-shadow:0 0 18px var(--lime-glow);animation:blink 1.05s steps(1) infinite}
+.cur{display:inline-block;width:.55em;height:.95em;background:var(--lime);vertical-align:-.1em;margin-left:.06em;border-radius:2px;box-shadow:0 0 18px var(--lime-glow);animation:blink 1.05s steps(1) 4}
 @keyframes blink{50%{opacity:0}}
 /* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,12,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,12,15,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:18px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:2px;text-decoration:none;font:800 21px var(--mono);letter-spacing:-.02em}
 .logo .cur{height:.9em}
@@ -38,13 +38,13 @@ mask-image:radial-gradient(ellipse 75% 70% at 70% 45%,#000 20%,transparent 75%);
 .hero .wrap{position:relative;padding-block:clamp(56px,10vw,120px) clamp(48px,8vw,96px)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime);
 padding:7px 12px;border:1px solid rgba(200,240,49,.3);border-radius:999px;background:rgba(11,12,15,.6)}
-.kicker b{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 2s ease-in-out infinite}
+.kicker b{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 2s ease-in-out 2}
 @keyframes pulse{50%{opacity:.35}}
 .hero h1{font:800 clamp(52px,10.5vw,132px)/.92 var(--mono);letter-spacing:-.05em;margin:26px 0 22px;text-wrap:balance}
 .hero h1 .by{color:var(--mute)}
 .typed{font:500 clamp(18px,2.4vw,26px)/1.35 var(--mono);color:var(--paper);min-height:2.7em;max-width:30ch}
 .typed .p{color:var(--dim)}.typed .w{color:var(--lime)}
-.typed .caret{display:inline-block;width:.55em;height:1.05em;background:var(--paper);vertical-align:-.15em;margin-left:2px;animation:blink 1.05s steps(1) infinite}
+.typed .caret{display:inline-block;width:.55em;height:1.05em;background:var(--paper);vertical-align:-.15em;margin-left:2px;animation:blink 1.05s steps(1) 4}
 .lede{font-size:18px;color:var(--mute);max-width:50ch;margin:18px 0 30px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:700 14px var(--mono);text-decoration:none;
@@ -60,6 +60,8 @@ footer .how p{margin:0;max-width:52ch;color:var(--paper);font-size:17px}
 .stats b{display:block;font:700 34px/1.1 var(--display);color:var(--paper);font-variant-numeric:tabular-nums}
 .stats b em{font-style:normal;color:var(--lime)}
 /* ticker */
+p>a:only-child{display:inline-block;padding:2px 0;min-height:24px}input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
+.pausebtn{display:block;margin:8px clamp(20px,5vw,64px) 0 auto;min-height:28px;padding:4px 12px;background:none;border:1px solid var(--line);border-radius:99px;color:var(--mute);font:600 12px var(--mono);cursor:pointer}.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
 .ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--ink2);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker div{display:flex;width:max-content;gap:0;animation:slide 60s linear infinite;padding-block:16px}
 .ticker span{font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap;padding-right:28px}
@@ -84,7 +86,7 @@ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:
 .feature p{margin:0;color:#cfccc4;max-width:56ch}
 .chip{display:inline-flex;align-items:center;gap:8px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:7px}
 .chip.live{background:var(--lime-soft);color:var(--lime);border:1px solid rgba(200,240,49,.35)}
-.chip.live i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:pulse 2s ease-in-out infinite}
+.chip.live i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:pulse 2s ease-in-out 2}
 .chip.wip{color:var(--mute);border:1px solid var(--line2)}
 /* the building wall */
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -112,7 +114,7 @@ a.app:hover{border-color:rgba(200,240,49,.35);transform:translateY(-3px)}a.app:h
 .posts{display:grid;gap:12px;max-width:820px}
 .post{display:block;padding:22px 24px;border-radius:16px;border:1px solid var(--line);background:var(--ink2);text-decoration:none;transition:border-color .2s,transform .2s}
 .post:hover{border-color:rgba(200,240,49,.4);transform:translateX(4px)}
-.post h3{font:700 22px var(--display);margin:6px 0 4px}.post p{margin:0;color:var(--mute)}
+.post h2{font:700 22px var(--display);margin:6px 0 4px}.post p{margin:0;color:var(--mute)}
 .date{font:500 12px var(--mono);color:var(--lime);letter-spacing:.06em}
 .empty{padding:28px;border:1px dashed var(--line2);border-radius:16px;color:var(--mute);font-family:var(--mono)}
 /* article */
@@ -129,7 +131,7 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;overflow:hidden}
 .big{font:800 clamp(56px,15vw,200px)/.85 var(--mono);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(245,243,238,.18);white-space:nowrap;margin:0 0 36px}
 .big .cur{-webkit-text-stroke:0}
 footer .row{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--mute);font:500 13px var(--mono)}
-footer a{text-decoration:none}footer a:hover{color:var(--lime)}
+footer a{text-decoration:none;display:inline-block;padding:4px 0}footer a:hover{color:var(--lime)}
 /* reveal: visible by default, animates only once JS marks the page */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out}.js .rv.in{opacity:1;transform:none}
 @media (max-width:760px){
@@ -141,7 +143,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 @media (max-width:420px){header.top .wrap{gap:8px;padding-inline:14px}nav.links{gap:2px;font-size:11px}nav.links a,nav.links a:not(.go){padding-inline:7px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style><script src="/assets/signup.js" defer></script></head><body>
-
 <header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Apps by Adam home">aba<span class="cur" aria-hidden="true"></span></a><nav class="links" aria-label="Main"><a href="/#apps">apps</a><a href="/blog/">blog</a><a href="/contact/">contact</a><a class="go" href="https://www.skool.com/apps-by-adam-7858?utm_source=appsbyadam&amp;utm_medium=site&amp;utm_campaign=how_i_made_them&amp;utm_content=header">see how I made them all</a></nav></div></header>
 <main><style>
 .plan form{display:grid;gap:18px;margin-top:22px}
@@ -177,7 +178,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
  <label>4. Where will you use it most?
   <select id="device"><option value="phone">On my phone</option><option value="computer">On a computer</option></select></label>
  <label>5. Give it a name <small>(optional, you can change it later)</small>
-  <input id="name" maxlength="40" placeholder="QuoteQuick"></label>
+  <input id="apptitle" maxlength="40" autocomplete="off" placeholder="QuoteQuick"></label>
  <button type="submit">Make my app plan</button>
 </form>
 <div id="out" aria-live="polite"></div>
@@ -212,7 +213,6 @@ const JOBS = {
 };
 const USERS = {me:"", clients:" My clients use the client-facing screen without signing in.", team:" My team members each sign in and see the same data."};
 const DEV = {phone:" It must work well on a phone.", computer:" It's used mostly on a computer, so use the full screen width."};
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function plan(who, job, users, device, name) {
  const j = JOBS[job], raw = who.trim().replace(/^(i run|i have|i own|i am|i'm|i work as|my)\s+/i, "").replace(/^(a|an)\s+/i, "") || "business";
  // a role ("fitness coach") reads as "my work as a fitness coach"; a business ("cleaning business") stays "my cleaning business"
@@ -224,14 +224,19 @@ function plan(who, job, users, device, name) {
 document.getElementById("f").addEventListener("submit", e => {
  e.preventDefault();
  const p = plan(document.getElementById("who").value, document.getElementById("job").value,
-  document.getElementById("users").value, document.getElementById("device").value, document.getElementById("name").value);
+  document.getElementById("users").value, document.getElementById("device").value, document.getElementById("apptitle").value);
  const out = document.getElementById("out");
- out.innerHTML = `<h2>${esc(p.title)}: your plan</h2>
- <div class="box"><p class="label">what it does</p><p>${esc(p.sentence)}</p></div>
- <div class="box"><p class="label">its 3 screens</p><ol>${p.screens.map(s => "<li>" + esc(s) + "</li>").join("")}</ol></div>
- <div class="box"><p class="label">your build prompt</p><p>Paste this into an AI app builder (we use Base44, free to start). Change anything in [brackets].</p><pre id="pr">${esc(p.prompt)}</pre><button type="button" id="cp">Copy the prompt</button></div>
- <div class="box"><p class="label">your task for today</p><p>${esc(p.today)}</p></div>
- <div class="box"><h3>Want to build it step by step?</h3><p>In the Club, First App in 7 Days walks you through this one lesson a day, and Build Buddy, our AI helper, helps at every step. Your app is live on day 7. $9 a month, cancel anytime.</p><a class="cta" href="https://www.skool.com/apps-by-adam-7858">I'd like to build it with help</a></div>`;
+ out.replaceChildren();  // built with DOM calls: nothing typed is ever parsed as HTML
+ const el = (tag, text, attrs) => { const n = document.createElement(tag); if (text) n.textContent = text; Object.assign(n, attrs || {}); return n; };
+ const box = (label, ...kids) => { const d = el("div", "", {className: "box"}); d.append(el("p", label, {className: "label"}), ...kids); return d; };
+ const ol = el("ol"); p.screens.forEach(s => ol.append(el("li", s)));
+ const club = el("div", "", {className: "box"});
+ club.append(el("h3", "Want to build it step by step?"), el("p", "In the Club, First App in 7 Days walks you through this one lesson a day, and Build Buddy, our AI helper, helps at every step. Your app is live on day 7. $9 a month, cancel anytime."), el("a", "I'd like to build it with help", {className: "cta", href: "https://www.skool.com/apps-by-adam-7858"}));
+ out.append(el("h2", p.title + ": your plan"),
+  box("what it does", el("p", p.sentence)),
+  box("its 3 screens", ol),
+  box("your build prompt", el("p", "Paste this into an AI app builder (we use Base44, free to start). Change anything in [brackets]."), el("pre", p.prompt, {id: "pr"}), el("button", "Copy the prompt", {type: "button", id: "cp"})),
+  box("your task for today", el("p", p.today)), club);
  document.getElementById("cp").addEventListener("click", ev => { navigator.clipboard.writeText(p.prompt).then(() => ev.target.textContent = "Copied"); });
  out.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 });
@@ -244,14 +249,14 @@ window.__planSelftest = () => { const p = plan("I run a cleaning business", "quo
 <span><a href="/terms/">terms</a> · <a href="/privacy/">privacy</a> · <a href="/contact/">contact</a> · <a href="https://www.instagram.com/appsbyadam/">instagram @appsbyadam</a></span></div></div></footer>
 <script type="application/json" id="problems">[]</script><script>
 (function(){
-var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.add('js');
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.add('js');document.querySelectorAll('.pausebtn').forEach(function(b){b.addEventListener('click',function(){var p=document.documentElement.classList.toggle('paused');b.setAttribute('aria-pressed',p);document.querySelectorAll('video').forEach(function(v){p?v.pause():v.play()});b.textContent=p?'Play motion':'Pause motion'})});
 // reveal on scroll (content is visible without JS)
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
 document.querySelectorAll('.rv').forEach(function(el){io&&!calm?io.observe(el):el.classList.add('in')});
 // card spotlight follows the pointer
 document.querySelectorAll('a.app').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});
 // hero tiles: a few light up lime, like the banner; the pointer lights the one under it
-var g=document.querySelector('.tiles');if(g){var n=Math.ceil(innerWidth/70)*Math.ceil(g.offsetHeight/70)+20,h='';for(var i=0;i<n;i++)h+='<i></i>';g.innerHTML=h;
+var g=document.querySelector('.tiles');if(g){var n=Math.ceil(innerWidth/70)*Math.ceil(g.offsetHeight/70)+20;g.replaceChildren();for(var i=0;i<n;i++)g.appendChild(document.createElement('i'));
  var t=g.children;function lit(){for(var k=0;k<t.length;k++)t[k].classList.remove('on');for(var k=0;k<Math.max(6,t.length/14);k++)t[Math.floor(Math.random()*t.length)].classList.add('on')}lit();
  if(!calm){setInterval(lit,2400);var hero=document.querySelector('.hero');hero.addEventListener('pointermove',function(e){var el=document.elementsFromPoint(e.clientX,e.clientY).find(function(x){return x.parentNode===g});if(el&&!el.classList.contains('hot')){el.classList.add('hot');setTimeout(function(){el.classList.remove('hot')},500)}})}}
 // typed line: the problems the apps solve
