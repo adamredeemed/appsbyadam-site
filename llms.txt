@@ -28,7 +28,7 @@
 - [HookToTake: remix videos that already work · Apps by Adam](https://appsbyadam.app/hooktotake/): Shows short videos that are doing well, then helps you make your own version.
 - [IdeaFlow: turn scattered ideas into a plan · Apps by Adam](https://appsbyadam.app/ideaflow/): Save ideas on a visual map and track which tasks are done.
 - [Imageloom: make and organize images for your projects · Apps by Adam](https://appsbyadam.app/imageloom/): Make and organize thumbnails, ad images, and covers in one gallery.
-- [Apps by Adam: an app for every problem](https://appsbyadam.app/): Adam builds an app for every problem, with AI, in public. See the apps you can use today and the ones being built.
+- [Apps by Adam: an app for every problem](https://appsbyadam.app/): Find the app that fixes your problem. See the apps you can use today and the ones being built.
 - [Kingdom Workbench: manage an app from idea to launch · Apps by Adam](https://appsbyadam.app/kingdom-workbench/): Track app ideas, find project links, and work through launch checks in one place.
 - [Kingdom Workbench Flywheel: plan what to build and do each week · Apps by Adam](https://appsbyadam.app/kingdom-workbench-flywheel/): Use a faith-based workspace to keep app ideas, builds, and weekly plans together.
 - [Launchloom: write and sell an ebook · Apps by Adam](https://appsbyadam.app/launchloom/): Helps you pick a topic, write an ebook, sell it on a simple page, and post about it.
@@ -38,7 +38,7 @@
 - [Playlume: turn video viewers into leads · Apps by Adam](https://appsbyadam.app/playlume/): Hosts your videos and turns viewers into leads.
 - [Podcast Studio: run a podcast from plan to paycheck · Apps by Adam](https://appsbyadam.app/podcast-studio/): One place for podcasters to plan, make, grow and earn from their show. New name coming.
 - [Privacy policy · Apps by Adam](https://appsbyadam.app/privacy/): Privacy policy for every Apps by Adam app.
-- [Screen Designer: design app screens · Apps by Adam](https://appsbyadam.app/screen-designer/): AI that designs app screens for you. New name coming.
+- [Screen Designer: design app screens · Apps by Adam](https://appsbyadam.app/screen-designer/): Get app screens designed for you. New name coming.
 - [Scripture Scholar: play Bible trivia · Apps by Adam](https://appsbyadam.app/scripture-scholar/): A Bible trivia game that never ends.
 - [Search HQ: see what people search for before they find you · Apps by Adam](https://appsbyadam.app/search-hq/): See which searches bring people to your sites and videos, then review suggested updates.
 - [Sendloom: write and design an email from a short prompt · Apps by Adam](https://appsbyadam.app/sendloom/): Turn a short prompt into an email draft, edit the layout, and export it as HTML or plain text.
