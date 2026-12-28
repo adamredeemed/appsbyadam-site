@@ -12,7 +12,7 @@ if (!offer.id && inboxQuery.searchParams.get('phone') === '1') offer.channel = '
 
 const id = key => document.getElementById(key);
 document.documentElement.dataset.brand = offer.brand;
-id('brand').textContent = offer.brand === 'apps' ? 'Apps by Adam' : 'Adam Redeemed';
+id('brand').textContent = offer.brand === 'apps' ? 'Adam vs. AI' : 'Adam Redeemed';
 id('headline').textContent = offer.headline ?? 'Your ' + offer.item + ' is on its way';
 if (offer.picture) {
   id('picture').src = offer.picture;

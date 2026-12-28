@@ -1,4 +1,4 @@
-/* Shared by Apps by Adam's outgoing caption and email builders. */
+/* Shared by Adam vs. AI's outgoing caption and email builders. */
 (() => {
   const tags = (value, {source, medium, campaign} = {}) => {
     try {

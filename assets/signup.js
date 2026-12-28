@@ -13,7 +13,7 @@
   // Keep the latest tagged visit within this first-party tab, including on pages without a form.
   var params = new URLSearchParams(window.location.search);
   var attribution = Object.fromEntries(Array.from(params).filter(function (pair) {
-    return /^(utm_[a-z0-9_]+|kd|ref)$/i.test(pair[0]) && pair[1].length <= 200 && pair[1];
+    return /^(utm_[a-z0-9_]+|kd|ref)$/i.test(pair[0]) && pair[1].length <= 200 && pair[1] && !pair[1].includes("@");
   }).map(function (pair) { return [pair[0].toLowerCase(), pair[1]]; }));
   try {
     var previous = JSON.parse(window.sessionStorage.getItem("aba_attribution") || "{}");
@@ -68,6 +68,7 @@
   var classic = c.type === "classic" || !c.ask, sms = c.sms || null, cur = 1, viewed = false, mail = "";
   var picks = (c.answers || []).map(function (a) { var b = h("button", { class: "sf-pick", type: "button", text: a[1] }); b.onclick = function () { who = a[0]; ping("answer"); show(2); setTimeout(function () { email.focus(); }, 50); }; return b; });
   var email = h("input", { type: "email", placeholder: "you@email.com", autocomplete: "email", required: "", "aria-label": "Your email" });
+  // honeypot: bots fill this hidden field; apps-leads drops those
   var trap = h("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", class: "sf-trap", "aria-hidden": "true" });
   var err = h("p", { class: "sf-err", role: "alert" }), go = h("button", { class: "sf-go", type: "submit", text: c.button || "Send it to me" });
   var form = h("form", { novalidate: "" }, [email, trap, err, go]);

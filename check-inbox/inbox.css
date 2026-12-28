@@ -1,6 +1,6 @@
 @import url("./inbox-guide.css");
 
-:root {
+main {
   color-scheme: light dark;
   --canvas: #fdf9f3;
   --surface: #fffdf9;
@@ -17,7 +17,7 @@
   --step-ink: #124781;
 }
 
-:root[data-brand="apps"] {
+:root[data-brand="apps"] main {
   --canvas: #f5f3ee;
   --surface: #fcfbf8;
   --ink: #0b0c0f;
@@ -34,7 +34,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  main {
     --canvas: #0b1525;
     --surface: #13223a;
     --ink: #fdf9f3;
@@ -46,7 +46,7 @@
     --step-ink: #d3e5ff;
   }
 
-  :root[data-brand="apps"] {
+  :root[data-brand="apps"] main {
     --canvas: #0b0c0f;
     --surface: #121419;
     --ink: #f5f3ee;
@@ -59,7 +59,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body {
+main {
   margin: 0;
   padding: 16px;
   min-height: 100svh;
@@ -70,7 +70,7 @@ body {
   font: 16px/1.45 Inter, system-ui, sans-serif;
 }
 
-main {
+.inbox-card {
   width: min(100%, 1040px);
   display: grid;
   background: var(--surface);
@@ -79,7 +79,7 @@ main {
   overflow: hidden;
 }
 
-.hero {
+.inbox-hero {
   display: grid;
   align-content: center;
   justify-items: center;
@@ -124,9 +124,9 @@ h2 { font-size: 1.4rem; letter-spacing: -.02em; }
 
 .guide { padding: 23px 20px 14px; min-width: 0; }
 @media (min-width: 760px) {
-  body { padding: 32px; }
-  main { grid-template-columns: 1fr 1.08fr; }
-  .hero { gap: 24px; padding: 36px; }
+  main { padding: 32px; }
+  .inbox-card { grid-template-columns: 1fr 1.08fr; }
+  .inbox-hero { gap: 24px; padding: 36px; }
   .art { height: 188px; }
   .guide { align-self: center; padding: 45px 44px 34px; }
   h2 { font-size: 1.75rem; }

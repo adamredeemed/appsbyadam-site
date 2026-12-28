@@ -7,19 +7,8 @@
   --contact-icon: #242e1d;
   --contact-error: #ff9c9c;
 }
-.contact-skip {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 21;
-  transform: translateY(-160%);
-  padding: 10px 14px;
-  background: var(--contact-bg);
-  color: var(--paper);
-}
-.contact-skip:focus { transform: none; }
 .contact-page .top { background: var(--ink); }
-.contact-page nav.links a, .contact-page .logo { min-height: 44px; display: inline-flex; align-items: center; }
+.contact-page nav.links a { min-height: 44px; display: inline-flex; align-items: center; }
 .contact-page main {
   background: radial-gradient(ellipse at 50% 0%, var(--lime-soft), transparent 70%);
 }

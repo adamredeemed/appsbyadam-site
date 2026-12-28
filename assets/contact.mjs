@@ -151,7 +151,7 @@ function renderEmail() {
     try {
       await saveForm({
         list: "contact", answer: answers.reason, email: address.value.trim(), website: trap.value,
-        contact: { app: apps[answers.app]?.name || (answers.app === -1 ? "Something else" : ""),
+        contact: { app: apps[answers.app]?.inbox_name || apps[answers.app]?.name || (answers.app === -1 ? "Something else" : ""),
           goal: answers.goal || "", issue: answers.issue || "", note: details.value },
       });
       measure("contact-submitted");

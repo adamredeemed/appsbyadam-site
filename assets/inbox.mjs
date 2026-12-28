@@ -57,7 +57,7 @@ export function mountGuide(root, { offer = {}, email = '', domain = email.trim()
   const sms = offer.channel === 'sms';
   const primary = pickProvider(domain);
   root.classList.add('inbox-guide');
-  root.innerHTML = `
+  root.innerHTML = /* safe-html: fixed template, no data */ `
     <h2 class="inbox-title" tabindex="-1">Check your inbox</h2>
     <div class="inbox-email">
       <ol>

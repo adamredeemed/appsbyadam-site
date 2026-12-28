@@ -1,4 +1,4 @@
-// Shared transport for the Apps by Adam tap-through forms.
+// Shared transport for the Adam vs. AI tap-through forms.
 const API = "https://keyword-dms-08203886.base44.app/api/";
 
 export function countFormStep(list, event, variant) {

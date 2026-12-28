@@ -1,5 +1,6 @@
 (() => {
   const finder = document.querySelector("#app-finder");
+  if (!finder) return;
   const input = finder.querySelector("#finder-query");
   const results = finder.querySelector("#finder-results");
   const status = finder.querySelector(".finder-status");
@@ -64,7 +65,7 @@
     ribbon.addEventListener("pointerup", end); ribbon.addEventListener("pointercancel", end);
     const tick = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!still.matches && visible && !drag) { speed += (AUTO - speed) * Math.min(1, dt * 1.5); angle += speed * dt; }
+      if (!document.documentElement.classList.contains("paused") && !still.matches && visible && !drag) { speed += (AUTO - speed) * Math.min(1, dt * 1.5); angle += speed * dt; }
       ring.style.setProperty("--spin", angle.toFixed(2) + "deg");
       requestAnimationFrame(tick);
     };

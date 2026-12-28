@@ -29,7 +29,7 @@ export const paths = {
 export function helpFor(reason, app, issue) {
   if (reason === "billing") return {
     title: "Need to manage or cancel a plan?",
-    copy: "Open the app you subscribed to and go to Settings → Billing to cancel. For the Apps by Adam Club, use Settings → Billing in Skool. You can follow those steps right away.",
+    copy: "Open the app you subscribed to and go to Settings → Billing to cancel. For the Adam vs. AI Club, use Settings → Billing in Skool. You can follow those steps right away.",
     links: [["Open Skool for my Club membership", "https://www.skool.com/apps-by-adam-7858"], ["See billing and cancellation terms", "/terms/"]],
   };
   const copy = {

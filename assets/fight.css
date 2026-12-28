@@ -1,0 +1,63 @@
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:800;font-display:swap;src:url(fonts/jetbrains-mono-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+
+:root{--dim:var(--mute)}
+.ai{color:var(--paper)}
+header.top .logo{white-space:nowrap;display:block;line-height:44px}
+.logo .by{color:var(--mute)}
+nav.links a,.pausebtn,footer .row a,.terms-line a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+html{scroll-padding-top:84px}
+.hero,footer{border:0}
+.hero h1{white-space:nowrap}
+.fight{position:absolute;right:4%;top:clamp(70px,11vw,136px);width:39%;isolation:isolate}
+.fight>img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:1;border-radius:18px;position:relative}
+.fight .tiles{inset:-32% -55% -38% -30%;pointer-events:auto;mask-image:radial-gradient(ellipse 53% 55% at 44% 48%,black 46%,transparent 94%);overflow:hidden}
+.tiles .robot.on{background:color-mix(in srgb,var(--paper) 58%,var(--ink));border-color:var(--paper);box-shadow:none}
+.tiles .robot.hot{background:var(--paper);border-color:var(--paper);box-shadow:none}
+.hero .wrap>:not(.fight){position:relative;max-width:54%}
+.hero .wrap .typed{max-width:min(30ch,54%)}
+.hero .wrap .lede{max-width:min(50ch,54%)}
+.hero .wrap .ctas,.hero .wrap .stats{width:auto;max-width:56%}
+.hero::after,footer::before{content:"";display:block;height:14px;background:linear-gradient(90deg,var(--lime) 50%,var(--paper) 50%);mask:url(seam.svg) center/100% 100% no-repeat}
+footer{padding-top:0}
+footer::before{margin-bottom:56px}
+.pitch{padding-bottom:clamp(64px,9vw,112px)}
+.big{font-size:clamp(40px,14vw,170px)}
+html:not(.js) .pausebtn{display:none}
+@media(min-width:761px){
+ .fight .tiles{clip-path:inset(0 0 0 15%);mask-image:radial-gradient(ellipse 53% 55% at 44% 48%,black 46%,transparent 94%),linear-gradient(90deg,transparent 15%,black 34%);mask-composite:intersect}
+}
+@media(max-width:760px){
+ header.top .wrap{flex-direction:column;align-items:stretch;gap:0;padding-block:4px}
+ header.top .logo{align-self:flex-start}
+ nav.links{margin:0;justify-content:space-between;gap:0}
+ nav.links .go{position:absolute;right:14px;top:4px}
+ html{scroll-padding-top:104px}
+ .hero .wrap>:not(.fight){max-width:100%!important}
+ .fight{position:relative;inset:auto;width:min(78%,390px);margin:32px auto 36px}
+ .fight .tiles{inset:-30px -28% -32px;mask-image:radial-gradient(ellipse 60% 70% at center,black 53%,transparent 100%)}
+ .big{font-size:13vw}
+}
+@media(max-width:540px){
+ nav.links{font-size:11px}
+}
+@media(max-width:365px){
+ nav.links .go{max-width:135px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.pausebtn{display:none}.btn:hover,.btn:active,.app:hover,.post:hover{transform:none}}
+
+.terms-line{opacity:1}
+
+/* done-for-you cards */
+.posts.built{max-width:none;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:22px 0}
+.built h3,.pitch .signup h3{margin:0 0 6px;font:700 22px var(--display)}
+
+.skip { position: fixed; top: 12px; left: 12px; z-index: 50; transform: translateY(-160%); padding: 12px 16px; border-radius: 10px; background: #C8F031; color: #0B0C0F; font-weight: 700; }
+.skip:focus { transform: none; }
+main:focus { outline: none; }
