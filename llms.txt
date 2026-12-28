@@ -29,7 +29,7 @@
 - [HookToTake: remix videos that already work · Adam vs. AI](https://appsbyadam.app/hooktotake/): Shows short videos that are doing well, then helps you make your own version.
 - [IdeaFlow: turn scattered ideas into a plan · Adam vs. AI](https://appsbyadam.app/ideaflow/): Save ideas on a visual map and track which tasks are done.
 - [Imageloom: make and organize images for your projects · Adam vs. AI](https://appsbyadam.app/imageloom/): Make and organize thumbnails, ad images, and covers in one gallery.
-- [Adam vs. AI: an app for every problem](https://appsbyadam.app/): Find the app that fixes your problem. See the apps you can use today and the ones being built.
+- [Adam vs. AI: an app for every problem](https://appsbyadam.app/): Find the app that fits your needs. See what I’m building and get on the early list.
 - [Kingdom Workbench: manage an app from idea to launch · Adam vs. AI](https://appsbyadam.app/kingdom-workbench/): Track app ideas, find project links, and work through launch checks in one place.
 - [Kingdom Workbench Flywheel: plan what to build and do each week · Adam vs. AI](https://appsbyadam.app/kingdom-workbench-flywheel/): Use a faith-based workspace to keep app ideas, builds, and weekly plans together.
 - [Launchloom: write and sell an ebook · Adam vs. AI](https://appsbyadam.app/launchloom/): Helps you pick a topic, write an ebook, sell it on a simple page, and post about it.
