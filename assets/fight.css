@@ -21,11 +21,44 @@ html{scroll-padding-top:84px}
 .figurine{position:relative;display:block;width:50%;min-width:0;padding:0;border:0;background:none;opacity:1;cursor:pointer}
 .figurine:disabled{cursor:default}
 .figurine:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:16px}
-.figurine :is(img,video),.mini{display:block;width:100%;height:auto;mask-image:linear-gradient(transparent 4%,#000 24%,#000 88%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
-.figurine+.figurine :is(img,video),.mini[src*=robot]{mask-image:linear-gradient(transparent 4%,#000 24%,#000 88%,transparent 98%),linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent)}
-.figurine video{aspect-ratio:9/16;object-fit:contain}
+.figurine :is(img,video),.mini{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
+.figurine{aspect-ratio:9/16;background:radial-gradient(ellipse 49% 10% at 50% 85%,rgba(200,240,49,.32),transparent)}
+.figurine+.figurine{background:radial-gradient(ellipse 49% 10% at 50% 85%,rgba(255,255,255,.28),transparent)}
+.perch{display:none}
+.flight-page{position:relative}
+.flight-layer{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:10}
+.flight-layer .figurine{position:absolute;top:-160px;left:-90px;width:180px;pointer-events:auto}
+.flight-layer .flying{pointer-events:none}
+.flight-page .mini{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
  .figurine.hop:enabled>*{animation:hop 360ms ease-in-out}
+ .flight-layer .figurine:not(.hop)>*{animation:float-disc 3.6s ease-in-out infinite}
+ .flight-layer .figurine+.figurine>*{animation-delay:-1.4s}
+ .flight-layer .figurine.hop>*{animation-delay:0s}
+ .motion-hidden *{animation-play-state:paused!important}
+ /* Use the existing section padding between blocks. The two ends mark landing spots. */
+ .js .block:has(>.perch),.js .pitch{position:relative;--space:clamp(64px,9vw,112px)}
+ .js .perch{display:block;position:absolute;top:0;left:9%;width:28%;height:calc(1.9 * var(--space));transform:translateY(-50%);pointer-events:none}
+ .js :is(.learn-stop,.join-stop){left:auto;right:9%}
+ .js :is(.apps-stop,.steps-stop){left:auto;right:4%;width:24%;height:144px;top:50px}
+ .js .steps-stop{top:0}
+ .js .demo-stop,.js .signup-stop{height:132px;top:62px}
+ .js .block:has(>.demo-stop){padding-top:124px}
+ .js .pitch:has(>.perch){padding-bottom:132px}
+ .js .signup-stop{top:auto;bottom:0;transform:none;left:36%}
+}
+@keyframes float-disc{50%{transform:translateY(-1.6%)}}
+@media(min-width:1440px) and (prefers-reduced-motion:no-preference){
+ .js section.block>.perch{left:50%;right:auto;width:calc(1180px + min(31vw - 224px,360px));height:min(14vw,300px);top:50%;transform:translate(-50%,-50%)}
+ .js #apps>.perch,.js #own>.perch{top:142px}
+}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+ .js .block:has(>.demo-stop),.js .block:has(>.steps-stop),.js #apps:has(>.perch){padding-top:140px!important}
+ .js .pitch:has(>.perch){padding-bottom:140px}
+ .js .perch{width:min(62%,290px);height:150px;left:6%;right:auto}
+ .js :is(.learn-stop,.steps-stop,.join-stop){left:auto;right:6%}
+ .js :is(.demo-stop,.apps-stop,.steps-stop){top:70px}
+ .js .perch.signup-stop{left:50%;transform:translateX(-50%)}
 }
 @keyframes hop{45%{transform:translateY(-4%) rotate(-2deg)}}
 .demo .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:32px}
@@ -39,7 +72,7 @@ html{scroll-padding-top:84px}
 .pitch .signup .mini{float:left;margin:-6px 16px -6px 0}
 @media(max-width:760px){
  .demo .wrap{grid-template-columns:1fr}
- .pitch .mini,.pitch .signup .mini{float:none;margin:0 0 12px}
+ .pitch .mini,.pitch .signup .mini{float:none;width:84px;margin:-20px 0 -10px}
 }
 .fight .tiles{inset:-32% -55% -38% -30%;pointer-events:auto;mask-image:radial-gradient(ellipse 53% 55% at 44% 48%,black 46%,transparent 94%);overflow:hidden}
 .tiles .robot.on{background:color-mix(in srgb,var(--paper) 58%,var(--ink));border-color:var(--paper);box-shadow:none}

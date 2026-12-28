@@ -199,7 +199,7 @@ function layoutTiles(){
 layoutTiles();
 window.addEventListener('resize',layoutTiles);
 if(!calm){
-  setInterval(()=>{if(!document.documentElement.classList.contains('paused')) lightTiles()},2400);
+  setInterval(()=>{if(!document.hidden&&!document.documentElement.classList.contains('paused')) lightTiles()},2400);
   grid.addEventListener('pointerover',({target})=>{
     if(document.documentElement.classList.contains('paused')||target.parentNode!==grid) return;
     target.classList.add('hot');
@@ -208,7 +208,7 @@ if(!calm){
 }
 // typed line: the problems the apps solve
 var ty=document.querySelector('.typed .w'),words=JSON.parse(document.getElementById('problems').textContent);
-if(ty&&words.length&&!calm){var wi=0,ci=0,del=false;(function step(){if(document.documentElement.classList.contains('paused'))return setTimeout(step,200);var w=words[wi];ty.textContent=w.slice(0,ci);
+if(ty&&words.length&&!calm){var wi=0,ci=0,del=false;(function step(){if(document.hidden||document.documentElement.classList.contains('paused'))return setTimeout(step,200);var w=words[wi];ty.textContent=w.slice(0,ci);
  if(!del&&ci<w.length){ci++;setTimeout(step,45)}else if(!del){del=true;setTimeout(step,1700)}else if(ci>0){ci--;setTimeout(step,18)}else{del=false;wi=(wi+1)%words.length;setTimeout(step,250)}})()}
 })();
 </script><script src="/assets/motion.js" defer></script>
