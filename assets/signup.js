@@ -157,5 +157,8 @@
   d.querySelectorAll("[data-signup]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); open(); }); });
   ping("visit");
   var recent = false; try { recent = Date.now() - (+(store && store.getItem(KEY)) || 0) < 7 * 864e5; } catch (e) {}
-  if (/[?&]form=now/.test(location.search)) open(); else if (!recent && c.delay !== 0) setTimeout(open, c.delay || 6000);
+  if (/[?&]form=now/.test(location.search)) open(); else if (!recent && c.delay !== 0) setTimeout(function wait() {
+    // Never cover the figurines mid-show: look again shortly after they finish.
+    d.querySelector(".flight-layer.busy") ? setTimeout(wait, 1500) : open();
+  }, c.delay || 6000);
 })();

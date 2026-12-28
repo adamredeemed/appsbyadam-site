@@ -18,7 +18,7 @@ html{scroll-padding-top:84px}
 .hero h1{white-space:nowrap}
 .hero h1 .by{color:#EAC365}
 .fight{position:absolute;right:4%;top:clamp(70px,11vw,136px);width:39%;isolation:isolate;display:flex;align-items:center;aspect-ratio:9/8}
-.figurine{position:relative;display:block;width:50%;min-width:0;padding:0;border:0;background:none;opacity:1;cursor:pointer}
+.figurine{position:relative;display:block;overflow:visible;width:50%;min-width:0;padding:0;border:0;background:none;opacity:1;cursor:pointer}
 .figurine:disabled{cursor:default}
 .figurine:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:16px}
 .figurine :is(img,video),.mini{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
@@ -28,11 +28,18 @@ html{scroll-padding-top:84px}
 .flight-page{position:relative}
 .flight-layer{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:10}
 .flight-layer .figurine{position:absolute;top:-160px;left:-90px;width:180px;pointer-events:auto}
-.flight-layer .flying{pointer-events:none}
+.flight-layer .flying,.flight-layer.busy .figurine{pointer-events:none}
+.figurine video:not(.spar){position:relative}
+.figurine video.spar{position:absolute;width:125%;left:-12.5%;top:-19.5%;opacity:0;pointer-events:none}
+.figurine+.figurine video.spar{left:-16.2%;top:-13%}
+.flight-layer.busy .figurine>*{animation:none}
+.flight-layer .ribbons{position:absolute;inset:0;width:100%;height:1px;overflow:visible}
+.flight-layer .bump{position:absolute;border-radius:50%;border:2px solid #FFC21A;box-shadow:0 0 9px #ffc21a99,inset 0 0 6px #ffc21a66;opacity:0}
 .flight-page .mini{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
+ .motion-pending .fight .figurine:has(.spar){visibility:hidden}
  .figurine.hop:enabled>*{animation:hop 360ms ease-in-out}
- .flight-layer .figurine:not(.hop)>*{animation:float-disc 3.6s ease-in-out infinite}
+ .flight-layer:not(.busy) .figurine:not(.hop)>:not(.spar){animation:float-disc 3.6s ease-in-out infinite}
  .flight-layer .figurine+.figurine>*{animation-delay:-1.4s}
  .flight-layer .figurine.hop>*{animation-delay:0s}
  .motion-hidden *{animation-play-state:paused!important}
