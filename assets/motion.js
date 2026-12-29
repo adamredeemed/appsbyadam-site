@@ -56,7 +56,7 @@
   }));
   figures.forEach(button => {
     function hop() {
-      if (!paused && !button.disabled && !button.classList.contains('flying')) button.classList.add('hop');
+      if (!paused && !flight?.performing() && !button.disabled && !button.classList.contains('flying')) button.classList.add('hop');
     }
     button.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') hop();
@@ -73,7 +73,7 @@
   connection?.addEventListener('change', sync);
   sync();
   root.classList.remove('motion-pending');
-  const videos = document.querySelectorAll('.figurine video, .gallery-bg, .ap-pic video');
+  const videos = document.querySelectorAll('.figurine video:not(.move), .gallery-bg, .ap-pic video');
   if (!('IntersectionObserver' in window)) {
     videos.forEach(video => visible.add(video));
     sync();
@@ -102,7 +102,11 @@
     let stops = [], origin, height, current, active = false, frozen = false;
 
     const clip = home.querySelector('.spar');
-    const idles = riders.map(({button}) => button.querySelector('video'));
+    const idles = riders.map(({button}) => button.querySelector('video:not(.move)'));
+    const moves = riders.map(({button}) => button.querySelector('.move'));
+    const labels = {volley: 'Play the volley again', dance: 'Play the dance again',
+      show: 'Play the show again', bye: 'Play the goodbye wave again'};
+    let nextFlip = 0;
     const cast = clip ? [...figures, clip] : figures;
     const timing = {load: 2500, entry: 1850, approach: 420, fade: 120, bump: 5.12, trail: 450};
     let first = !!clip && !reduced.matches && !connection?.saveData && !window.location.hash && !window.scrollY;
@@ -114,15 +118,15 @@
       origin = bounds.top + window.scrollY;
       height = window.innerHeight;
       stops = [];
-      function pair(element, swap) {
+      function pair(element) {
         const box = element.getBoundingClientRect();
         const w = box.height * 9 / 16;
         const y = box.top - bounds.top + box.height / 2;
         const left = box.left - bounds.left + w / 2;
         const points = [left, left + box.width - w].map(x => ({x, y, w}));
-        stops.push({y, points: swap ? points.reverse() : points});
+        stops.push({y, points, key: element, move: element.dataset.move});
       }
-      pair(home, false);
+      pair(home);
       const box = home.getBoundingClientRect();
       const w = Math.min(box.width / 2.1, box.height / 1.7);
       const x = box.left - bounds.left + box.width / 2, y = stops[0].y;
@@ -134,7 +138,7 @@
         width: 2.214*w + 'px', height: 1.522*w + 'px',
         left: (x - 1.107*w) + 'px', top: (y - .835*w) + 'px'
       });
-      if (changed && show && show.phase !== 'loading') clearShow();
+      if (changed && show && !show.move && show.phase !== 'loading') clearShow();
       perches.forEach((spot, index) => {
         if (index === perches.length - 1) {
           // Ignore the card's reveal transform, which can still be running.
@@ -147,20 +151,27 @@
             }
             return {x, y, w};
           });
-          stops.push({y: (points[0].y + points[1].y) / 2, points});
+          stops.push({y: (points[0].y + points[1].y) / 2, points, key: minis, move: 'show'});
         }
-        pair(spot, index % 2 === 0);
+        pair(spot);
         // Long card grids can span many screens. Only use their outer gutters on wide displays.
         if (bounds.width >= 1440 && spot.matches('.apps-stop,.own-stop')) {
           const bottom = spot.parentElement.getBoundingClientRect().bottom - bounds.top;
           const first = stops.at(-1);
+          const cycle = ['volley', 'dance', 'show'];
+          let n = cycle.indexOf(first.move);
           for (let y = first.y + 660; y < bottom - 240; y += 660) {
-            stops.push({y, points: first.points.map(point => ({...point, y}))});
+            let move = cycle[++n % cycle.length];
+            if (y + 660 >= bottom - 240 && move === perches[index + 1]?.dataset.move) {
+              move = cycle[(n + 1) % cycle.length];
+            }
+            stops.push({y, key: index + ':' + n, move, points: first.points.map(point => ({...point, y}))});
           }
         }
       });
-      current = null;
-      choose();
+      // A remeasurement of the same perch is not a fresh landing.
+      current = stops.find(stop => stop.key === current?.key);
+      choose(true);
       if (first && current === stops[0] && !window.scrollY && !window.location.hash) start(true);
       first = false;
     }
@@ -168,7 +179,7 @@
     const transform = ({x, y, w}, lean = 0) =>
       `translate(${x}px,${y}px) rotate(${lean}deg) scale(${w / 180})`;
 
-    function move(rider, to, index, top) {
+    function move(rider, to, index, top, flip) {
       const {button, destination, animation} = rider;
       if (destination && destination.x === to.x && destination.y === to.y && destination.w === to.w) return;
       let from = destination, lean = 0;
@@ -195,7 +206,7 @@
           y: from.y + (dy + 5) * t - (index ? 24 : 64) * curve,
           w: (from.w + (to.w - from.w) * t) * (1 - .16 * curve),
         };
-        return {offset, transform: transform(point, Math.sign(dx || bend) * 11 * curve)};
+        return {offset, transform: transform(point, lean * (1 - t) + flip * t + Math.sign(dx || bend) * 11 * curve)};
       });
       button.classList.add('flying');
       button.tabIndex = -1;
@@ -203,36 +214,47 @@
       const trip = button.animate(glide ? [{transform: transform(from, lean)}, {transform: transform(to)}] : [
         {transform: transform(from, lean)},
         ...arc,
-        {transform: transform({...to, y: to.y + 5}, -2), offset: .87},
-        {transform: transform(to)}
+        {transform: transform({...to, y: to.y + 5}, flip - 2), offset: .87},
+        {transform: transform(to, flip)}
       ], {duration: glide ? 520 : 1120, delay: index && !animation && !glide ? 150 : 0, fill: 'backwards', easing: 'ease-in-out'});
       rider.animation = trip;
       trip.onfinish = () => {
         if (rider.animation !== trip) return;
         rider.animation = null;
         button.classList.remove('flying');
-        choose();
+        choose(!!show?.move);
       };
     }
 
-    function choose() {
-      if (!active || frozen || !stops.length) return;
+    function choose(measured = false) {
+      if (!active || !stops.length) return;
       const top = window.scrollY - origin;
       const distance = stop => Math.abs(stop.y - top - height / 2);
-      const next = stops.reduce((a, b) => distance(a) <= distance(b) ? a : b);
-      if (show && next === stops[0] && !(show.phase === 'loading' && show.entry && window.scrollY)) {
+      const next = measured && show?.move && current ? current : stops.reduce((a, b) => distance(a) <= distance(b) ? a : b);
+      if (frozen) {
+        if (show?.move && next !== current) clearShow();
+        return;
+      }
+      if (show && !show.move && next === stops[0] && !(show.phase === 'loading' && show.entry && window.scrollY)) {
         current = next;
         return;
       }
-      if (show) clearShow();
-      if (next !== current) {
+      const arriving = next !== current;
+      if (arriving && show) clearShow();
+      if (arriving || measured) {
         current = next;
+        const action = moves.every(Boolean) && next.move;
+        const from = riders[0].destination;
+        const flip = arriving && from && Math.abs(from.y - next.points[0].y) > .6 * height
+          ? nextFlip++ % 2 : -1;
         riders.forEach((rider, i) => {
-          move(rider, next.points[i], i, top);
-          if (clip) rider.button.setAttribute('aria-label', next === stops[0]
+          move(rider, next.points[i], i, top, i === flip ? 360 : 0);
+          rider.button.setAttribute('aria-label', action ? labels[action] : clip && next === stops[0]
             ? 'Play friendly spar with Adam and the robot' : rider.label);
         });
+        if (arriving && action) startMove(action);
       }
+      if (show?.move && show.phase === 'loading') resume();
       // Only visible, parked buttons belong in the tab sequence. Offscreen focus scrolls the page.
       riders.forEach(({button, destination: point, animation}) => {
         const edge = point.w * 8 / 9;
@@ -241,9 +263,74 @@
       });
     }
 
+    function startMove(move) {
+      const run = show = {move, media: moves, phase: 'loading', fades: []};
+      moves.forEach((v, i) => {
+        riders[i].button.classList.remove('hop');
+        v.onerror = () => fail(run);
+        // A short buffer gap holds both riders, so they stay in step.
+        v.onwaiting = () => {
+          if (show !== run || !['spar', 'present-spar'].includes(run.phase)) return;
+          run.buffering = true;
+          moves.forEach(m => m.pause());
+          cancelAnimationFrame(run.frame);
+          resume();
+        };
+        v.oncanplay = () => {
+          if (show === run && (run.phase === 'loading' || run.buffering)) resume();
+        };
+        v.preload = 'auto';
+        v.src = idles[i].dataset[format].replace('.' + format, '-' + move + '.' + format);
+        v.load(); // Fresh source selection also resets replay to time zero.
+      });
+    }
+
+    // Time, rider, glove x/y, arc height in board widths. Zero arc follows a glove.
+    const hits = [
+      [.60, 0, .95, .38, .28], [1.50, 1, .14, .42, 0],
+      [1.65, 1, .04, .42, 1.1], [3.30, 0, .90, .37, 0],
+      [3.60, 0, .97, .38, .28], [4.40, 1, .12, .43, 0],
+      [4.55, 1, .02, .42, .28], [5.35, 0, .72, .42, 0]
+    ];
+    function volley(run) {
+      const time = moves[0].currentTime;
+      const end = hits.findIndex(hit => hit[0] > time);
+      if (end <= 0) {
+        if (run.effect) run.effect.style.opacity = run.trail.style.opacity = 0;
+        return;
+      }
+      const a = hits[end - 1], b = hits[end];
+      const t = (time - a[0]) / (b[0] - a[0]);
+      const bounds = layer.getBoundingClientRect();
+      const boxes = moves.map(v => v.getBoundingClientRect());
+      const w = boxes[0].height * 9 / 16;
+      const glove = ([, i, x, y]) => [boxes[i].left + boxes[i].width*x - bounds.left,
+        boxes[i].top + boxes[i].height*y - bounds.top];
+      const [ax, ay] = glove(a), [bx, by] = glove(b);
+      const x = ax + (bx - ax)*t, y = ay + (by - ay)*t - 4*t*(1-t)*a[4]*w;
+      if (!run.effect) {
+        run.effect = document.createElement('span');
+        run.effect.className = 'spark';
+        run.effect.setAttribute('aria-hidden', 'true');
+        run.effect.style.width = run.effect.style.height = .13*w + 'px';
+        run.trail = document.createElement('span');
+        run.trail.className = 'spark-trail';
+        run.trail.setAttribute('aria-hidden', 'true');
+        layer.append(run.trail, run.effect);
+      }
+      const pulse = 1 + .15*Math.max(0, 1 - (time - a[0])*10);
+      run.effect.style.opacity = end === hits.length - 1 ? Math.min(1, 4*(1-t)) : 1;
+      const dx = bx - ax, dy = by - ay - 4*(1 - 2*t)*a[4]*w;
+      const gap = Math.abs(boxes[1].left - boxes[0].left);
+      const length = Math.min(2*w, Math.max(.12*w, .22*(gap - w))) * Math.min(1, t*8);
+      run.trail.style.opacity = run.effect.style.opacity;
+      run.trail.style.transform = `translate(${x}px,${y}px) rotate(${Math.atan2(dy, dx)}rad) scale(${length},${.08*w})`;
+      run.effect.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) scale(' + pulse + ')';
+    }
+
     // Cross high/low, brake, then let the shared clip drive the glove bump.
     function start(entry) {
-      const run = show = {entry, phase: 'loading', fades: []};
+      const run = show = {entry, media: [clip], phase: 'loading', fades: []};
       layer.classList.add('busy');
       riders.forEach(({button}) => {
         button.classList.remove('hop');
@@ -269,6 +356,7 @@
 
     function fail(run) {
       if (show !== run || run.phase === 'settle') return;
+      if (run.move) return clearShow();
       run.failed = true;
       if (run.phase === 'loading') resume();
       else if (run.phase !== 'entry') finish();
@@ -277,6 +365,21 @@
     function resume() {
       const run = show;
       if (frozen) return;
+      if (run.buffering) {
+        if (moves.some(v => !v.ended && v.readyState < 3)) {
+          if (!run.timer) run.timer = setTimeout(() => fail(run), timing.load);
+          return;
+        }
+        run.buffering = false;
+        clearTimeout(run.timer);
+        run.timer = null;
+      }
+      if (run.move && run.phase === 'loading') {
+        if (!run.timer) run.timer = setTimeout(() => fail(run), timing.load);
+        if (riders.some(r => r.animation) || moves.some(v => v.readyState < 3 || v.seeking)) return;
+        clearTimeout(run.timer);
+        return present(run, true);
+      }
       if (run.phase === 'loading') {
         if (!run.failed && (clip.readyState < 3 || clip.seeking)) return;
         clearTimeout(run.timer);
@@ -287,7 +390,7 @@
         if (run.phase === 'present-spar') playClip(run);
         if (run.presented.size === run.cancelPresentation.length) completeHandover(run);
       } else if (run.phase === 'spar') {
-        if (!clip.ended && clip.readyState < 3) return;
+        if (!run.move && !clip.ended && clip.readyState < 3) return;
         playClip(run);
         tick();
       } else if (run.phase === 'entry' && run.entry) tick();
@@ -388,21 +491,24 @@
       if (frozen) return;
       if (run.phase === 'entry') riders.forEach(ribbon);
       else if (run.phase === 'spar') {
-        if (clip.ended) {
-          run.effect.remove();
-          present(run, false);
-          return;
+        if (run.media.every(v => v.ended)) {
+          run.effect?.remove();
+          run.trail?.remove();
+          return present(run, false);
         }
-        const t = clip.currentTime;
-        const pop = Math.min(1, Math.max(0, (t - timing.bump) / .38));
-        run.effect.style.opacity = .8 * Math.sin(pop * Math.PI);
-        run.effect.style.transform = 'translate(-50%,-50%) scale(' + (.2 + 1.1 * pop) + ')';
+        if (run.move === 'volley') volley(run);
+        else if (!run.move) {
+          const t = clip.currentTime;
+          const pop = Math.min(1, Math.max(0, (t - timing.bump) / .38));
+          run.effect.style.opacity = .8 * Math.sin(pop * Math.PI);
+          run.effect.style.transform = 'translate(-50%,-50%) scale(' + (.2 + 1.1 * pop) + ')';
+        }
       } else return;
       run.frame = requestAnimationFrame(tick);
     }
 
     function playClip(run) {
-      if (clip.paused && !clip.ended) clip.play().catch(error => {
+      for (const v of run.media) if (v.paused && !v.ended) v.play().catch(error => {
         if (error.name !== 'AbortError') fail(run);
       });
     }
@@ -410,7 +516,7 @@
     function present(run, into) {
       run.phase = into ? 'present-spar' : 'present-idle';
       const presented = run.presented = new Set();
-      run.cancelPresentation = (into ? [clip] : idles).map(v => {
+      run.cancelPresentation = (into ? run.media : idles).map(v => {
         let frame;
         const ready = () => {
           if (show !== run || run.presented !== presented || presented.has(v)) return;
@@ -436,15 +542,16 @@
     function completeHandover(run) {
       const into = run.phase === 'present-spar';
       clearTimeout(run.timer);
+      run.timer = null;
       run.cancelPresentation.forEach(cancel => cancel());
       run.cancelPresentation = [];
       run.fades.forEach(a => a.cancel());
       run.phase = into ? 'spar' : 'settle';
-      const incoming = into ? [clip] : idles;
-      const outgoing = into ? idles : [clip];
+      const incoming = into ? run.media : idles;
+      const outgoing = into ? idles : run.media;
       // Transformed buttons create stacking contexts around the idle videos.
-      figures.forEach(button => { button.style.zIndex = into ? '2' : '1'; });
-      clip.style.zIndex = into ? '1' : '2';
+      (run.move ? idles : figures).forEach(el => { el.style.zIndex = into ? '2' : '1'; });
+      run.media.forEach(v => { v.style.zIndex = into ? '1' : '2'; });
       incoming.forEach(v => { v.style.opacity = '1'; });
       run.fades = outgoing.map(v => {
         v.style.opacity = '1';
@@ -467,10 +574,21 @@
       clearTimeout(show.timer);
       cancelAnimationFrame(show.frame);
       show.effect?.remove();
+      show.trail?.remove();
       show.fades.forEach(a => a.cancel());
       show.cancelPresentation?.forEach(cancel => cancel());
-      [...idles, clip].forEach(v => { v.style.opacity = ''; });
-      clip.style.zIndex = '';
+      [...idles, ...show.media].forEach(v => { v.style.opacity = v.style.zIndex = ''; });
+      if (show.move) {
+        show = null;
+        moves.forEach(v => {
+          v.oncanplay = v.onerror = v.onwaiting = null;
+          v.pause();
+          v.removeAttribute('src');
+          v.load();
+        });
+        syncVideos();
+        return;
+      }
       clip.onwaiting = clip.onseeked = clip.oncanplay = clip.onerror = null;
       clip.pause();
       riders.forEach(r => {
@@ -491,16 +609,23 @@
     const resize = new ResizeObserver(measure);
     let pending = false;
     window.addEventListener('scroll', () => {
-      if (pending || frozen || !active) return;
+      if (pending || !active || (frozen && !show?.move)) return;
       pending = true;
       requestAnimationFrame(() => { pending = false; choose(); });
     }, {passive: true});
     window.addEventListener('resize', measure);
-    return {holdsIdle(video) {
+    return {performing: () => !!show, holdsIdle(video) {
       return show?.holdIdle && !['present-idle', 'settle'].includes(show.phase) && idles.includes(video);
     }, replay() {
-      if (show) return true;
-      if (!clip || !active || frozen || current !== stops[0] || riders.some(r => r.animation)) return false;
+      if (show && !show.move) return true;
+      if (!active || frozen || riders.some(r => r.animation)) return false;
+      if (current?.move && moves.every(Boolean)) {
+        clearShow();
+        startMove(current.move);
+        resume();
+        return true;
+      }
+      if (!clip || current !== stops[0]) return false;
       start(false);
       return true;
     }, sync(stop, still) {
@@ -508,6 +633,7 @@
       if (still && active) {
         clearShow();
         active = false;
+        current = null;
         resize.disconnect();
         riders.forEach(rider => {
           rider.animation?.cancel();
@@ -515,7 +641,7 @@
           rider.button.classList.remove('flying');
           rider.button.style.transform = '';
           rider.button.tabIndex = 0;
-          if (clip) rider.button.setAttribute('aria-label', rider.label);
+          rider.button.setAttribute('aria-label', rider.label);
         });
         home.append(...cast);
         layer.remove();
@@ -537,12 +663,12 @@
             else if (!frozen && a.playState === 'paused') a.play();
           });
           if (frozen) {
-            if (show.phase.startsWith('present-')) {
+            if (show.move || show.phase.startsWith('present-')) {
               clearTimeout(show.timer);
               show.timer = null;
             }
             cancelAnimationFrame(show.frame);
-            clip.pause();
+            show.media.forEach(v => v.pause());
           }
         }
         if (!frozen) {
