@@ -29,17 +29,16 @@ html{scroll-padding-top:84px}
 .flight-layer{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:10}
 .flight-layer .figurine{position:absolute;top:-160px;left:-90px;width:180px;pointer-events:auto}
 .flight-layer .flying,.flight-layer.busy .figurine{pointer-events:none}
-.figurine video:not(.spar){position:relative}
-.figurine video.spar{position:absolute;width:125%;left:-12.5%;top:-19.5%;opacity:0;pointer-events:none}
-.figurine+.figurine video.spar{left:-16.2%;top:-13%}
+.spar{position:absolute;opacity:0;pointer-events:none}
+.fight>.spar{display:none}
 .flight-layer.busy .figurine>*{animation:none}
 .flight-layer .ribbons{position:absolute;inset:0;width:100%;height:1px;overflow:visible}
-.flight-layer .bump{position:absolute;border-radius:50%;border:2px solid #FFC21A;box-shadow:0 0 9px #ffc21a99,inset 0 0 6px #ffc21a66;opacity:0}
+.flight-layer .bump{position:absolute;z-index:3;border-radius:50%;border:2px solid #FFC21A;box-shadow:0 0 9px #ffc21a99,inset 0 0 6px #ffc21a66;opacity:0}
 .flight-page .mini{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
- .motion-pending .fight .figurine:has(.spar){visibility:hidden}
+ .motion-pending .fight:has(>.spar) .figurine{visibility:hidden}
  .figurine.hop:enabled>*{animation:hop 360ms ease-in-out}
- .flight-layer:not(.busy) .figurine:not(.hop)>:not(.spar){animation:float-disc 3.6s ease-in-out infinite}
+ .flight-layer:not(.busy) .figurine:not(.hop)>*{animation:float-disc 3.6s ease-in-out infinite}
  .flight-layer .figurine+.figurine>*{animation-delay:-1.4s}
  .flight-layer .figurine.hop>*{animation-delay:0s}
  .motion-hidden *{animation-play-state:paused!important}

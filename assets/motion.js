@@ -73,7 +73,7 @@
   connection?.addEventListener('change', sync);
   sync();
   root.classList.remove('motion-pending');
-  const videos = document.querySelectorAll('.figurine video:not(.spar), .gallery-bg, .ap-pic video');
+  const videos = document.querySelectorAll('.figurine video, .gallery-bg, .ap-pic video');
   if (!('IntersectionObserver' in window)) {
     videos.forEach(video => visible.add(video));
     sync();
@@ -101,11 +101,11 @@
     const riders = Array.from(figures, button => ({button, label: button.getAttribute('aria-label')}));
     let stops = [], origin, height, current, active = false, frozen = false;
 
-    const clips = riders.map(({button}) => button.querySelector('.spar'));
+    const clip = home.querySelector('.spar');
     const idles = riders.map(({button}) => button.querySelector('video'));
-    const available = clips.every(Boolean);
-    const timing = {load: 2500, entry: 1850, approach: 420, fade: 120, bump: 5.3, trail: 450};
-    let first = available && !reduced.matches && !connection?.saveData && !window.location.hash && !window.scrollY;
+    const cast = clip ? [...figures, clip] : figures;
+    const timing = {load: 2500, entry: 1850, approach: 420, fade: 120, bump: 5.12, trail: 450};
+    let first = !!clip && !reduced.matches && !connection?.saveData && !window.location.hash && !window.scrollY;
     let show, arena;
 
     function measure() {
@@ -124,11 +124,16 @@
       }
       pair(home, false);
       const box = home.getBoundingClientRect();
-      const w = Math.min(box.width / 2.2, box.height / 2.1);
+      const w = Math.min(box.width / 2.1, box.height / 1.7);
       const x = box.left - bounds.left + box.width / 2, y = stops[0].y;
       const changed = arena && (arena.x !== x || arena.y !== y || arena.w !== w);
-      arena = {x, y, w, left: bounds.left, points: [-1, 1].map(side =>
-        ({x: x + side * .47 * w, y: y - side * .15 * w, w}))};
+      arena = {x, y, w, left: bounds.left, points: [
+        {x: x - .444*w, y, w}, {x: x + .456*w, y: y - .0056*w, w}
+      ]};
+      if (clip) Object.assign(clip.style, {
+        width: 2.214*w + 'px', height: 1.522*w + 'px',
+        left: (x - 1.107*w) + 'px', top: (y - .835*w) + 'px'
+      });
       if (changed && show && show.phase !== 'loading') clearShow();
       perches.forEach((spot, index) => {
         if (index === perches.length - 1) {
@@ -166,8 +171,7 @@
     function move(rider, to, index, top) {
       const {button, destination, animation} = rider;
       if (destination && destination.x === to.x && destination.y === to.y && destination.w === to.w) return;
-      let from = destination, lean = rider.lean || 0;
-      rider.lean = 0;
+      let from = destination, lean = 0;
       if (animation) {
         // Sample once on interruption, before cancelling the previous animation.
         const m = new DOMMatrix(getComputedStyle(button).transform);
@@ -225,7 +229,7 @@
         current = next;
         riders.forEach((rider, i) => {
           move(rider, next.points[i], i, top);
-          if (available) rider.button.setAttribute('aria-label', next === stops[0]
+          if (clip) rider.button.setAttribute('aria-label', next === stops[0]
             ? 'Play friendly spar with Adam and the robot' : rider.label);
         });
       }
@@ -237,10 +241,9 @@
       });
     }
 
-    // Wait for the pair, cross high/low, brake, then use the slower clip as the
-    // clock for the jabs and glove bump. Only the active scene requests frames.
+    // Cross high/low, brake, then let the shared clip drive the glove bump.
     function start(entry) {
-      const run = show = {entry, phase: 'loading', fades: [], waiting: new Set()};
+      const run = show = {entry, phase: 'loading', fades: []};
       layer.classList.add('busy');
       riders.forEach(({button}) => {
         button.classList.remove('hop');
@@ -248,24 +251,19 @@
         if (entry) button.style.visibility = 'hidden';
       });
       run.timer = setTimeout(() => fail(run), timing.load);
-      clips.forEach(v => {
-        v.onerror = () => fail(run);
-        v.onseeked = v.oncanplay = () => {
-          if (v.readyState < 3) return;
-          run.waiting.delete(v);
-          if (show === run) resume();
-        };
-        v.onwaiting = () => {
-          if (show !== run || run.phase !== 'spar' || v.readyState >= 3) return;
-          run.waiting.add(v);
-          clips.forEach(c => c.pause());
-          cancelAnimationFrame(run.frame);
-        };
-        if (!v.src || v.error) {
-          v.preload = 'auto';
-          v.src = v.dataset[format];
-        } else v.currentTime = 0;
-      });
+      clip.onerror = () => fail(run);
+      clip.onseeked = clip.oncanplay = () => {
+        if (show === run && clip.readyState >= 3) resume();
+      };
+      clip.onwaiting = () => {
+        if (show !== run || run.phase !== 'spar' || clip.readyState >= 3) return;
+        clip.pause();
+        cancelAnimationFrame(run.frame);
+      };
+      if (!clip.src || clip.error) {
+        clip.preload = 'auto';
+        clip.src = clip.dataset[format];
+      } else clip.currentTime = 0;
       resume();
     }
 
@@ -278,19 +276,19 @@
 
     function resume() {
       const run = show;
-      if (frozen || run.waiting.size) return;
+      if (frozen) return;
       if (run.phase === 'loading') {
-        if (!run.failed && !clips.every(v => v.readyState >= 3 && !v.seeking)) return;
+        if (!run.failed && (clip.readyState < 3 || clip.seeking)) return;
         clearTimeout(run.timer);
         if (run.failed && !run.entry) return finish();
         approach(run);
       } else if (run.phase === 'present-spar' || run.phase === 'present-idle') {
         if (!run.timer) run.timer = setTimeout(() => fail(run), timing.load);
-        if (run.phase === 'present-spar') playClips(run);
-        if (run.presented.size === 2) completeHandover(run);
+        if (run.phase === 'present-spar') playClip(run);
+        if (run.presented.size === run.cancelPresentation.length) completeHandover(run);
       } else if (run.phase === 'spar') {
-        if (clips.some(v => !v.ended && v.readyState < 3)) return;
-        playClips(run);
+        if (!clip.ended && clip.readyState < 3) return;
+        playClip(run);
         tick();
       } else if (run.phase === 'entry' && run.entry) tick();
     }
@@ -314,8 +312,8 @@
       curve(42, [.6, -.68, -22, .88], [-.85, -.65, 12, .72], [-.85, 0, 19, .71]);
       curve(24, [-.85, .42, 22, .7], [-.38, .53, 8, .77], [0, .39, -6, .84]);
       curve(28, [.4, .24, -15, .94], [.68, -.23, -18, 1], [.59, -.23, -8, 1]);
-      curve(17, [.51, -.23, 3, 1], [.47, -.15, 2, 1], [.47, -.15, 0, 1]);
-      frames[frames.length - 1] = {...points[i], lean: 0};
+      const dx = (points[i].x - x) / (side*w), dy = (points[i].y - y) / (side*w);
+      curve(17, [.51, -.23, 3, 1], [dx, dy, 2, 1], [dx, dy, 0, 1]);
       return frames;
     }
 
@@ -348,11 +346,11 @@
         if (show !== run) return;
         run.effect?.remove();
         riders.forEach(r => { r.animation.cancel(); r.animation = null; });
-        if (run.failed || clips.some(v => v.readyState < 2)) return finish();
+        if (run.failed || clip.readyState < 2) return finish();
         const {x, y, w} = arena;
         run.effect = document.createElement('span');
         run.effect.className = 'bump';
-        Object.assign(run.effect.style, {left: (x - .03*w) + 'px', top: (y - .11*w) + 'px',
+        Object.assign(run.effect.style, {left: (x + .021*w) + 'px', top: (y - .100*w) + 'px',
           width: .27*w + 'px', height: .27*w + 'px'});
         layer.append(run.effect);
         present(run, true);
@@ -387,26 +385,15 @@
     function tick() {
       const run = show;
       cancelAnimationFrame(run.frame);
-      if (frozen || run.waiting.size) return;
+      if (frozen) return;
       if (run.phase === 'entry') riders.forEach(ribbon);
       else if (run.phase === 'spar') {
-        const t = Math.min(...clips.map(v => v.currentTime));
-        if (clips.every(v => v.ended)) {
+        if (clip.ended) {
+          run.effect.remove();
           present(run, false);
           return;
         }
-        // Correct drift larger than one 24 fps frame, without seeking every frame.
-        clips.forEach(v => {
-          if (!v.seeking && !v.ended && v.currentTime - t > .055) v.currentTime = t;
-        });
-        const pulse = (start, end) => t > start && t < end ? Math.sin(Math.PI * (t-start)/(end-start)) ** 2 : 0;
-        const jab = pulse(.9, 1.3) - pulse(1.9, 2.8) + pulse(2.9, 3.9);
-        riders.forEach((r, i) => {
-          const p = arena.points[i], dodge = i ? jab > 0 : jab < 0;
-          r.destination = {...p, x: p.x + p.w * jab * (dodge ? .052 : .04)};
-          r.lean = jab * (dodge ? 4 : -2);
-          r.button.style.transform = transform(r.destination, r.lean);
-        });
+        const t = clip.currentTime;
         const pop = Math.min(1, Math.max(0, (t - timing.bump) / .38));
         run.effect.style.opacity = .8 * Math.sin(pop * Math.PI);
         run.effect.style.transform = 'translate(-50%,-50%) scale(' + (.2 + 1.1 * pop) + ')';
@@ -414,18 +401,16 @@
       run.frame = requestAnimationFrame(tick);
     }
 
-    function playClips(run) {
-      clips.forEach(v => {
-        if (v.paused && !v.ended) v.play().catch(error => {
-          if (error.name !== 'AbortError') fail(run);
-        });
+    function playClip(run) {
+      if (clip.paused && !clip.ended) clip.play().catch(error => {
+        if (error.name !== 'AbortError') fail(run);
       });
     }
 
     function present(run, into) {
       run.phase = into ? 'present-spar' : 'present-idle';
       const presented = run.presented = new Set();
-      run.cancelPresentation = (into ? clips : idles).map(v => {
+      run.cancelPresentation = (into ? [clip] : idles).map(v => {
         let frame;
         const ready = () => {
           if (show !== run || run.presented !== presented || presented.has(v)) return;
@@ -455,15 +440,14 @@
       run.cancelPresentation = [];
       run.fades.forEach(a => a.cancel());
       run.phase = into ? 'spar' : 'settle';
-      const incoming = into ? clips : idles;
-      const outgoing = into ? idles : clips;
-      incoming.forEach(v => {
-        v.style.opacity = '1';
-        v.style.zIndex = '1';
-      });
+      const incoming = into ? [clip] : idles;
+      const outgoing = into ? idles : [clip];
+      // Transformed buttons create stacking contexts around the idle videos.
+      figures.forEach(button => { button.style.zIndex = into ? '2' : '1'; });
+      clip.style.zIndex = into ? '1' : '2';
+      incoming.forEach(v => { v.style.opacity = '1'; });
       run.fades = outgoing.map(v => {
         v.style.opacity = '1';
-        v.style.zIndex = '2';
         return v.animate([{opacity: 1}, {opacity: 0}], {duration: timing.fade, fill: 'both'});
       });
       let remaining = run.fades.length;
@@ -485,15 +469,12 @@
       show.effect?.remove();
       show.fades.forEach(a => a.cancel());
       show.cancelPresentation?.forEach(cancel => cancel());
-      [...idles, ...clips].forEach(v => {
-        v.style.opacity = '';
-        v.style.zIndex = '';
-      });
-      clips.forEach(v => {
-        v.onwaiting = v.onseeked = v.oncanplay = v.onerror = null;
-        v.pause();
-      });
+      [...idles, clip].forEach(v => { v.style.opacity = ''; });
+      clip.style.zIndex = '';
+      clip.onwaiting = clip.onseeked = clip.oncanplay = clip.onerror = null;
+      clip.pause();
       riders.forEach(r => {
+        r.button.style.zIndex = '';
         r.button.style.visibility = '';
         r.route = null;
       });
@@ -519,7 +500,7 @@
       return show?.holdIdle && !['present-idle', 'settle'].includes(show.phase) && idles.includes(video);
     }, replay() {
       if (show) return true;
-      if (!available || !active || frozen || current !== stops[0] || riders.some(r => r.animation)) return false;
+      if (!clip || !active || frozen || current !== stops[0] || riders.some(r => r.animation)) return false;
       start(false);
       return true;
     }, sync(stop, still) {
@@ -531,13 +512,12 @@
         riders.forEach(rider => {
           rider.animation?.cancel();
           rider.animation = rider.destination = null;
-          rider.lean = 0;
           rider.button.classList.remove('flying');
           rider.button.style.transform = '';
           rider.button.tabIndex = 0;
-          if (available) rider.button.setAttribute('aria-label', rider.label);
+          if (clip) rider.button.setAttribute('aria-label', rider.label);
         });
-        home.append(...figures);
+        home.append(...cast);
         layer.remove();
         page.classList.remove('flight-page');
       } else if (!still && !active && !stop) {
@@ -545,7 +525,7 @@
         frozen = false;
         page.classList.add('flight-page');
         page.prepend(layer);
-        layer.append(...figures);
+        layer.append(...cast);
         resize.observe(page);
         measure();
       } else if (active && frozen !== stop) {
@@ -562,7 +542,7 @@
               show.timer = null;
             }
             cancelAnimationFrame(show.frame);
-            clips.forEach(v => v.pause());
+            clip.pause();
           }
         }
         if (!frozen) {
