@@ -19,6 +19,7 @@
   const buttons = document.querySelectorAll('.pausebtn');
   const figures = document.querySelectorAll('.figurine');
   const visible = new Set();
+  const sources = new Map();
   let paused = false;
 
   // WebKit preserves HEVC alpha. Mac Chrome can report HEVC support but lose alpha.
@@ -31,7 +32,9 @@
     visible.forEach(video => {
       if (stop || flight?.holdsIdle(video)) video.pause();
       else {
-        if (!video.src) video.src = video.dataset[format] || video.dataset.src;
+        const src = sources.get(video);
+        if (!src) return;
+        if (!video.src) video.src = src;
         if (video.paused) video.play().catch(() => {});
       }
     });
@@ -73,9 +76,13 @@
   connection?.addEventListener('change', sync);
   sync();
   root.classList.remove('motion-pending');
-  const videos = document.querySelectorAll('.figurine video:not(.move), .gallery-bg, .ap-pic video');
+  // Only ambient players have a declared source. Flight owns the temporary move URLs.
+  document.querySelectorAll('.figurine video:not(.move), .gallery-bg, .ap-pic video').forEach(video => {
+    const src = video.dataset[format] || video.dataset.src;
+    if (src) sources.set(video, src);
+  });
   if (!('IntersectionObserver' in window)) {
-    videos.forEach(video => visible.add(video));
+    sources.forEach((src, video) => visible.add(video));
     sync();
     return;
   }
@@ -89,7 +96,7 @@
     }
     sync();
   });
-  videos.forEach(video => observer.observe(video));
+  sources.forEach((src, video) => observer.observe(video));
 
   function setupFlight() {
     const page = document.getElementById('main');
@@ -105,6 +112,7 @@
     const idles = riders.map(({button}) => button.querySelector('video:not(.move)'));
     const moves = riders.map(({button}) => button.querySelector('.move'));
     const labels = {volley: 'Play the volley again', dance: 'Play the dance again',
+      point: 'Play the welcome again', bow: 'Play the bow again', clap: 'Play the glove clap again',
       show: 'Play the show again', bye: 'Play the goodbye wave again'};
     let nextFlip = 0;
     const cast = clip ? [...figures, clip] : figures;
@@ -151,21 +159,15 @@
             }
             return {x, y, w};
           });
-          stops.push({y: (points[0].y + points[1].y) / 2, points, key: minis, move: 'show'});
+          stops.push({y: (points[0].y + points[1].y) / 2, points, key: minis});
         }
         pair(spot);
         // Long card grids can span many screens. Only use their outer gutters on wide displays.
         if (bounds.width >= 1440 && spot.matches('.apps-stop,.own-stop')) {
           const bottom = spot.parentElement.getBoundingClientRect().bottom - bounds.top;
           const first = stops.at(-1);
-          const cycle = ['volley', 'dance', 'show'];
-          let n = cycle.indexOf(first.move);
-          for (let y = first.y + 660; y < bottom - 240; y += 660) {
-            let move = cycle[++n % cycle.length];
-            if (y + 660 >= bottom - 240 && move === perches[index + 1]?.dataset.move) {
-              move = cycle[(n + 1) % cycle.length];
-            }
-            stops.push({y, key: index + ':' + n, move, points: first.points.map(point => ({...point, y}))});
+          for (let y = first.y + 660, n = 1; y < bottom - 240; y += 660, n++) {
+            stops.push({y, key: index + ':' + n, points: first.points.map(point => ({...point, y}))});
           }
         }
       });
@@ -264,6 +266,7 @@
     }
 
     function startMove(move) {
+      if (!idles.every(v => v?.dataset[format])) return;
       const run = show = {move, media: moves, phase: 'loading', fades: []};
       moves.forEach((v, i) => {
         riders[i].button.classList.remove('hop');
@@ -288,9 +291,7 @@
     // Time, rider, glove x/y, arc height in board widths. Zero arc follows a glove.
     const hits = [
       [.60, 0, .95, .38, .28], [1.50, 1, .14, .42, 0],
-      [1.65, 1, .04, .42, 1.1], [3.30, 0, .90, .37, 0],
-      [3.60, 0, .97, .38, .28], [4.40, 1, .12, .43, 0],
-      [4.55, 1, .02, .42, .28], [5.35, 0, .72, .42, 0]
+      [1.65, 1, .04, .42, .28], [2.75, 0, .65, .42, 0]
     ];
     function volley(run) {
       const time = moves[0].currentTime;
@@ -349,6 +350,7 @@
       };
       if (!clip.src || clip.error) {
         clip.preload = 'auto';
+        if (!clip.dataset[format]) return fail(run);
         clip.src = clip.dataset[format];
       } else clip.currentTime = 0;
       resume();
